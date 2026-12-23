@@ -665,8 +665,6 @@
             "https://www.shutupandsitdown.com/wp-content/uploads/2021/01/duneimperium.jpg",
         "love-letter":
             "https://raiseyourgame.com/wp-content/uploads/2024/07/Love_Letter_792x447.jpg",
-        "spirit-island":
-            "https://cf.geekdo-images.com/a13ieMPP2s0KEaKNYmtH5w__opengraph/img/0A_yzGwxraMhSkdgPWbwChQeSvE=/fit-in/1200x630/filters:strip_icc()/pic3615739.png",
         wingspan:
             "https://orionmagazine.org/wp-content/uploads/2023/11/faith-wingspan-featured--1554x888.jpg",
         anomia: "https://i5.walmartimages.com/asr/3fdec4a7-e9c0-4842-aa6b-2be8bf19e30a.45df73673ce9fcffa16d1d8a03642403.png?odnHeight=768&odnWidth=768&odnBg=FFFFFF",
@@ -698,6 +696,12 @@
         "fate-of-the-fellowship":
             "https://cf.geekdo-images.com/scw36iBIad7l-rGzxPGcGg__original/img/JZKAg-ETtE7z3YbgSMPd242rCqE=/0x0/filters:format(png)/pic8662670.png",
         dnup: "https://static.wixstatic.com/media/9b81af_e69f022e0b824f9d8fa216ccf150f690~mv2.webp/v1/fill/w_980,h_980,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/9b81af_e69f022e0b824f9d8fa216ccf150f690~mv2.webp",
+        "deep-regrets": "",
+        calico: "",
+        cascadia: "",
+        monikers: "",
+        "parks-europe": "",
+        "poetry-for-neanderthals-nsfw-edition": "",
     };
 
     const GAMES = [
@@ -740,16 +744,6 @@
             h: 92,
             tags: ["quick", "crowd"],
             blurb: "Sixteen cards and a round of deduction. Over before the kettle finishes.",
-        },
-        {
-            name: "Spirit Island",
-            color: "#4A9682",
-            players: "1–4",
-            time: "90–120 min",
-            w: 50,
-            h: 210,
-            tags: ["long", "solo"],
-            blurb: "You are the island's furious spirits, evicting colonisers. The hardest box up here.",
         },
         {
             name: "The Chameleon",
@@ -952,6 +946,66 @@
             tags: ["quick", "crowd"],
             blurb: "Empty your hand first. Play, stack, and swipe number cards — but watch who gets forced to flip theirs and take them back.",
         },
+        {
+            name: "Deep Regrets",
+            color: "#3F6F8C",
+            players: "1–5",
+            time: "30–150 min",
+            w: 44,
+            h: 194,
+            tags: ["long", "crowd", "solo"],
+            blurb: "Horror fishing. Reel in something awful, sell it or eat it, and try to keep your mind intact.",
+        },
+        {
+            name: "Calico",
+            color: "#D98C5F",
+            players: "1–4",
+            time: "30–45 min",
+            w: 36,
+            h: 164,
+            tags: ["quick", "solo"],
+            blurb: "Sew a quilt, attract cats. Looks like a nap, plays like a very stern puzzle.",
+        },
+        {
+            name: "Cascadia",
+            color: "#4F8F7B",
+            players: "1–4",
+            time: "30–45 min",
+            w: 38,
+            h: 172,
+            tags: ["quick", "solo"],
+            blurb: "Pair up habitats and wildlife in the Pacific Northwest. Calm, clever, easy to teach.",
+        },
+        {
+            name: "Monikers",
+            color: "#E0A82E",
+            players: "4–16",
+            time: "30–60 min",
+            w: 32,
+            h: 146,
+            tags: ["long", "crowd"],
+            blurb: "Describe it, then one word, then charades. Same cards every round, funnier every time.",
+        },
+        {
+            name: "Parks Europe",
+            color: "#7FA65A",
+            players: "1–5",
+            time: "40–70 min",
+            w: 42,
+            h: 184,
+            tags: ["long", "crowd", "solo"],
+            blurb: "Hike the trail, gather resources, visit Europe's national parks. A holiday in a box.",
+        },
+        {
+            name: "Poetry for Neanderthals: NSFW Edition",
+            color: "#B5654A",
+            players: "2–8",
+            time: "15 min",
+            w: 34,
+            h: 218,
+            tags: ["quick", "crowd"],
+            blurb: "Give filthy clues in one-syllable words. Slip up and get bonked with a big blow-up club.",
+        },
     ];
 
     GAMES.sort(function (a, b) {
@@ -965,7 +1019,6 @@
         coup: "light",
         "dune-imperium": "heavy",
         "love-letter": "light",
-        "spirit-island": "heavy",
         "the-chameleon": "light",
         wingspan: "medium",
         anomia: "light",
@@ -986,15 +1039,22 @@
         scythe: "heavy",
         "fate-of-the-fellowship": "heavy",
         dnup: "light",
+        "deep-regrets": "medium",
+        calico: "medium",
+        cascadia: "medium",
+        monikers: "light",
+        "parks-europe": "medium",
+        "poetry-for-neanderthals-nsfw-edition": "light",
     };
     const MODE = {
-        "spirit-island": "coop",
         "eldritch-horror": "coop",
         avalon: "coop",
         codenames: "coop",
         wavelength: "coop",
         "the-chameleon": "coop",
         "fate-of-the-fellowship": "coop",
+        monikers: "coop",
+        "poetry-for-neanderthals-nsfw-edition": "coop",
     };
     GAMES.forEach(function (g) {
         const s = slugify(g.name);
@@ -1009,8 +1069,6 @@
         "dune-imperium":
             "https://boardgamegeek.com/boardgame/316554/dune-imperium",
         "love-letter": "https://boardgamegeek.com/boardgame/129622/love-letter",
-        "spirit-island":
-            "https://boardgamegeek.com/boardgame/162886/spirit-island",
         "the-chameleon":
             "https://boardgamegeek.com/boardgame/227072/the-chameleon",
         wingspan: "https://boardgamegeek.com/boardgame/266192/wingspan",
@@ -1034,8 +1092,21 @@
         "ransom-notes":
             "https://boardgamegeek.com/boardgame/349812/ransom-notes",
         wavelength: "https://boardgamegeek.com/boardgame/262543/wavelength",
-        "red-rising": "https://boardgamegeek.com/boardgame/299659/red-rising",
+        "red-rising": "https://boardgamegeek.com/boardgame/329465/red-rising",
         scythe: "https://boardgamegeek.com/boardgame/169786/scythe",
+        dnup: "https://boardgamegeek.com/boardgame/432456/dnup",
+        "deep-regrets":
+            "https://boardgamegeek.com/boardgame/397931/deep-regrets",
+        calico:
+            "https://boardgamegeek.com/boardgame/283155/calico",
+        cascadia:
+            "https://boardgamegeek.com/boardgame/295947/cascadia",
+        monikers:
+            "https://boardgamegeek.com/boardgame/156546/monikers",
+        "parks-europe":
+            "https://boardgamegeek.com/boardgame/458651/parks-europe",
+        "poetry-for-neanderthals-nsfw-edition":
+            "https://boardgamegeek.com/boardgame/363550/poetry-for-neanderthals-nsfw-edition",
     };
 
     /* Longer descriptions shown in the expanded view, keyed by slug. */
@@ -1047,8 +1118,6 @@
             "Worker placement and deckbuilding tangled together on the sands of Arrakis. You send agents out for spice, water, and troops, then play the rest of your hand for whatever economic or military push you can manage. Alliances shift, combat resolves in secret, and someone always finds the perfect moment to betray a friend. The solo bot holds its own if you're playing alone.",
         "love-letter":
             "Sixteen cards, one held in hand, one drawn — that's the whole game. Play a card to knock a rival out or force a reveal, all in service of getting your letter to the princess before anyone else's. A round is over before the kettle finishes boiling. Simplest, fastest filler on the shelf.",
-        "spirit-island":
-            "You play the island's furious spirits, evicting colonizers before they overrun the land. Each spirit grows its own deck of powers, and winning means coordinating fear, blight, and destruction across the map with your fellow spirits. It's the hardest box on the shelf by a wide margin, with more difficulty dials than you'll ever need. Give it a full evening the first few times.",
         "the-chameleon":
             "Everyone sees a grid of related words and knows which one was chosen — except the Chameleon, who's bluffing entirely in the dark. Each player offers one word that proves they're in on it without giving the answer away, then the table votes on who's faking. Quick, funny, and best with a real crowd.",
         wingspan:
@@ -1081,6 +1150,18 @@
             "Set in the dystopian sci-fi world of Pierce Brown's novels, you're playing cards from a shared deck to build the strongest position in a rigid color-caste society. Hand management is everything: each card does something when played and scores differently at the end, so timing your reveals and knowing when to grab from the market matters more than raw luck. Quick and cutthroat, with a solo Automa mode if you're on your own.",
         scythe: "Alternate-history 1920s Eastern Europe, where factions send mechs across a shared map to claim territory, resources, and glory. It looks like a war game but it's really an engine builder — combat is rare and expensive, and most of your energy goes into upgrading your economy and hitting your objectives first. Deep and beautifully produced, on the heavier end of the shelf. The Automa solo opponent is one of the best around.",
         dnup: "A sharp little hand-shedding card game where every card shows one number at the top and another at the bottom, and your goal is simply to empty your hand first. On your turn you play sets, quietly add a card to someone else's pile, or scoop cards up — and any of it can force another player to flip their cards over and take them back into their hand. Rotating your whole hand to swap which numbers are live adds a nice twist. First to empty out banks points; play to four.",
+        "deep-regrets":
+            "An unfortunate fishing game: head out to sea, roll your dice, and haul up whatever's lurking down there. The deeper you go, the stranger and more valuable the catch, and the more regrets you pile up along the way. Sell your fish for better gear, eat them, or mount the prize ones for points. Gorgeously grim art, and a lot of pushing your luck one cast too far.",
+        calico:
+            "Lay one hexagonal patch at a time to build a quilt, matching colors to earn buttons and patterns to tempt cats into curling up on it. The catch is that every tile is trying to satisfy a color goal, a pattern goal, and a cat all at once, and it never quite does. Turns are simple; the agonizing is not. Far crueler than the cover suggests.",
+        cascadia:
+            "Each turn you draft a habitat tile paired with a wildlife token, then fit both into your own patch of the Pacific Northwest. Bears, elk, salmon, hawks, and foxes all score differently, and the scoring cards change from game to game, so the puzzle stays fresh. Big connected habitats pay off too. Relaxed, satisfying, and just as good solo. Won the 2022 Spiel des Jahres.",
+        monikers:
+            "Two teams, one deck of famous names and strange internet leftovers, three rounds. First you can say anything except the name, then just a single word, then nothing at all — charades only. Because the same cards come back each round, the table builds its own ridiculous in-jokes as it goes. One of the best things you can do with a big group.",
+        "parks-europe":
+            "A standalone follow-up to Parks that swaps the American trails for European ones. Over three seasons your hikers work their way along a changing trail, collecting resources to spend on visiting parks, with via ferrata climbs to tackle and a chalet to rest up in. Move too fast and you miss the good stops; dawdle and someone else takes them. Lovely to look at, easy to settle into.",
+        "poetry-for-neanderthals-nsfw-edition":
+            "Get your team to say the secret word or phrase using only words of one syllable. Use a longer one and the other team gets to whack you with a two-foot inflatable stick. This is the adults-only edition, so the answers are exactly as rude as you'd expect. Me say: good game, bad words, big stick. Keep it for the 17+ crowd.",
     };
 
     const TAG_LABEL = {
