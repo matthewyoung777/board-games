@@ -605,6 +605,64 @@
         outline: 2px solid #f2b65c;
         outline-offset: 2px;
     }
+    /* Photo editing, only after opening the site with ?edit */
+    .photo-edit {
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        right: 0;
+        bottom: 12px;
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        pointer-events: none;
+    }
+    .edit-btn {
+        padding: 10px 16px;
+        border: 1.5px solid rgba(246, 239, 228, 0.35);
+        border-radius: 999px;
+        background: rgba(20, 12, 32, 0.88);
+        color: var(--cream);
+        font:
+            700 14px/1 "Karla",
+            sans-serif;
+        cursor: pointer;
+        pointer-events: auto;
+    }
+    .edit-btn:hover {
+        background: #000;
+    }
+    .edit-btn:focus-visible {
+        outline: 2px solid #f2b65c;
+        outline-offset: 2px;
+    }
+    .edit-bar {
+        position: fixed;
+        z-index: 40;
+        left: 50%;
+        bottom: 16px;
+        transform: translateX(-50%);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: max-content;
+        max-width: calc(100% - 24px);
+        padding: 12px 14px 12px 20px;
+        border: 1px solid #5b4780;
+        border-radius: 18px;
+        background: var(--ink-2);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+        font-size: 14px;
+    }
+    .edit-bar p {
+        margin: 0 8px 0 0;
+    }
+    body.editing .wrap {
+        padding-bottom: 130px;
+    }
+
     /* Phones keep the compact version above. Tablets get a wider one, and
        computers a big photo with the details beside it. */
     @media (min-width: 641px) and (min-height: 600px) {
@@ -2177,6 +2235,7 @@
     }
 
     let stepPhoto = null;
+    let shownPhoto = null; // link of the photo on show in the modal
     const roomy = matchMedia("(min-width: 641px) and (min-height: 600px)");
 
     function sized(url, width) {
@@ -2186,7 +2245,9 @@
     /* Thumbnails and arrows that swap the big picture in the modal. */
     function addGallery(g, gslug, cover) {
         stepPhoto = null;
-        const photos = PHOTOS[gslug] || [];
+        const kept = keptPhotos(gslug);
+        const photos = kept.slice(1);
+        shownPhoto = kept[0];
         if (!photos.length) return;
 
         const big = document.createElement("img");
@@ -2203,6 +2264,7 @@
 
         function show(item) {
             current = item;
+            shownPhoto = item.url || kept[0];
             items.forEach(function (it) {
                 it.btn.setAttribute("aria-pressed", String(it === item));
             });
@@ -2279,6 +2341,52 @@
         show(items[0]);
     }
 
+    /* Remove / undo buttons on the photo, while editing. */
+    function addPhotoEditing(g, gslug, card, cover) {
+        const row = document.createElement("div");
+        row.className = "photo-edit";
+        function button(label, action) {
+            const btn = document.createElement("button");
+            btn.className = "edit-btn";
+            btn.textContent = label;
+            btn.addEventListener("click", function () {
+                action();
+                store.set("removedPhotos", JSON.stringify(removed));
+                setCover(g, card);
+                fillPhotos(g, gslug, card);
+                updateEditBar();
+                (modalBody.querySelector(".edit-btn") || modalClose).focus();
+            });
+            row.appendChild(btn);
+        }
+        if (shownPhoto)
+            button("Remove photo", function () {
+                removed.push(shownPhoto);
+            });
+        const gone = removedFrom(gslug);
+        if (gone.length)
+            button("Undo", function () {
+                removed.splice(removed.indexOf(gone[gone.length - 1]), 1);
+            });
+        cover.appendChild(row);
+    }
+
+    function fillPhotos(g, gslug, card) {
+        const pics = modalBody.querySelector(".modal-pics");
+        pics.textContent = "";
+        // Reuse the card's cover so an already-loaded image carries over.
+        const cover = card.querySelector(".cover").cloneNode(true);
+        // A copy of a picture that's still loading has to reveal itself.
+        const img = cover.querySelector("img");
+        if (img)
+            img.addEventListener("load", function () {
+                img.classList.add("loaded");
+            });
+        pics.appendChild(cover);
+        addGallery(g, gslug, cover);
+        if (editing) addPhotoEditing(g, gslug, card, cover);
+    }
+
     function openModal(g, card, spine) {
         stopPicking();
         endFlight();
@@ -2315,10 +2423,7 @@
             "</div>" +
             bggLink +
             "</div>";
-        // Reuse the card's cover so an already-loaded image carries over.
-        const cover = card.querySelector(".cover").cloneNode(true);
-        modalBody.querySelector(".modal-pics").appendChild(cover);
-        addGallery(g, gslug, cover);
+        fillPhotos(g, gslug, card);
         backdrop.classList.add("open");
         document.body.classList.add("modal-open");
         modalBody.scrollTop = 0;
@@ -2411,6 +2516,51 @@
             });
     }
 
+    /* Photos you've removed while editing. The site is only files, so this is
+       remembered in your own browser; "Copy list" gives you the links to
+       replace for everyone. Removing a cover promotes the next photo. */
+    const store = {
+        get: function (key) {
+            try {
+                return localStorage.getItem(key);
+            } catch (e) {
+                return null;
+            }
+        },
+        set: function (key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch (e) {}
+        },
+    };
+    let removed = [];
+    try {
+        const saved = JSON.parse(store.get("removedPhotos"));
+        if (Array.isArray(saved)) removed = saved;
+    } catch (e) {}
+    if (new URLSearchParams(location.search).has("edit"))
+        store.set("editPhotos", "on");
+    let editing =
+        store.get("editPhotos") === "on" ||
+        new URLSearchParams(location.search).has("edit");
+
+    function allPhotos(slug) {
+        return [(COVERS[slug] || "").trim()]
+            .concat(PHOTOS[slug] || [])
+            .filter(Boolean);
+    }
+    function keptPhotos(slug) {
+        return allPhotos(slug).filter(function (url) {
+            return removed.indexOf(url) < 0;
+        });
+    }
+    function removedFrom(slug) {
+        const all = allPhotos(slug);
+        return removed.filter(function (url) {
+            return all.indexOf(url) > -1;
+        });
+    }
+
     function addCard(g, target) {
         const slug = slugify(g.name);
 
@@ -2454,10 +2604,21 @@
         });
 
         target.appendChild(c);
+        setCover(g, c);
+        return c;
+    }
 
-        const url = (COVERS[slug] || "").trim();
+    function setCover(g, card) {
+        const slug = slugify(g.name);
+        const cover = card.querySelector(".cover");
+        const old = cover.querySelector("img");
+        if (old) old.remove();
+
+        const original = (COVERS[slug] || "").trim();
+        const url = keptPhotos(slug)[0];
+        if (!url && allPhotos(slug).length) return; // all removed: plain tile
         const sources = url
-            ? [url]
+            ? [url === original ? url : sized(url, 900)]
             : EXT.map(function (e) {
                   return "covers/" + slug + e;
               });
@@ -2475,10 +2636,9 @@
             if (n < sources.length) img.src = sources[n];
             else img.remove();
         });
-        if (g.zoom) img.style.transform = "scale(" + g.zoom + ")";
+        if (g.zoom && url === original) img.style.transform = "scale(" + g.zoom + ")";
         img.src = sources[0];
-        c.querySelector(".cover").appendChild(img);
-        return c;
+        cover.appendChild(img);
     }
 
     GAMES.forEach(function (g) {
@@ -2494,6 +2654,60 @@
         addCard(g, wishGrid);
     });
     document.getElementById("wish-empty").hidden = WISHLIST.length > 0;
+
+    /* The bar along the bottom while editing photos. */
+    const editBar = document.createElement("div");
+    editBar.className = "edit-bar";
+    editBar.innerHTML =
+        "<p role='status'></p>" +
+        "<button class='edit-btn'>Copy list</button>" +
+        "<button class='edit-btn'>Done</button>";
+    document.body.appendChild(editBar);
+    const copyList = editBar.querySelectorAll("button")[0];
+
+    function removedList() {
+        const lines = [];
+        GAMES.concat(WISHLIST).forEach(function (g) {
+            const slug = slugify(g.name);
+            removedFrom(slug).forEach(function (url) {
+                const kind =
+                    url === (COVERS[slug] || "").trim() ? " (cover)" : "";
+                lines.push(g.name + kind + ": " + url);
+            });
+        });
+        return lines;
+    }
+    function updateEditBar() {
+        const n = removedList().length;
+        editBar.hidden = !editing;
+        document.body.classList.toggle("editing", editing);
+        copyList.hidden = !n;
+        copyList.textContent = "Copy list";
+        editBar.querySelector("p").textContent = n
+            ? n + (n === 1 ? " photo" : " photos") + " removed"
+            : "Open a game to remove photos";
+    }
+    copyList.addEventListener("click", function () {
+        const text =
+            "Replace these photos on the board games site:\n" +
+            removedList().join("\n");
+        function byHand() {
+            window.prompt("Copy this list:", text);
+        }
+        if (!navigator.clipboard) return byHand();
+        navigator.clipboard.writeText(text).then(function () {
+            copyList.textContent = "Copied";
+        }, byHand);
+    });
+    editBar.querySelectorAll("button")[1].addEventListener("click", function () {
+        editing = false;
+        store.set("editPhotos", "off");
+        const url = new URL(location.href);
+        url.searchParams.delete("edit");
+        history.replaceState(null, "", url);
+        updateEditBar();
+    });
+    updateEditBar();
 
     /* "Pick for us": a highlight runs along whatever is left on the shelf,
        slows down, and the box it stops on slides out and opens. */
