@@ -395,6 +395,62 @@
         transform: translateY(-3px);
         border-color: #6b5492;
     }
+    .rank {
+        position: absolute;
+        z-index: 1;
+        top: 8px;
+        left: 8px;
+        min-width: 38px;
+        height: 38px;
+        padding: 0 9px;
+        border-radius: 999px;
+        background: rgba(20, 12, 32, 0.88);
+        color: var(--cream);
+        font:
+            800 20px/38px "Baloo 2",
+            sans-serif;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+    .rank.top {
+        background: #f2b65c;
+        color: #241a33;
+    }
+    .rank-edit {
+        display: flex;
+        gap: 6px;
+        margin-top: 14px;
+    }
+    .rank-edit select,
+    .rank-edit button {
+        height: 40px;
+        border: 1.5px solid #5b4780;
+        border-radius: 10px;
+        background: #241a33;
+        color: var(--cream);
+        font:
+            700 14px/1 "Karla",
+            sans-serif;
+        cursor: pointer;
+    }
+    .rank-edit select {
+        flex: 1;
+        min-width: 0;
+        padding: 0 8px;
+        font-size: 16px; /* smaller makes iPhones zoom in */
+    }
+    .rank-edit button {
+        width: 40px;
+        padding: 0;
+    }
+    .rank-edit button:disabled {
+        opacity: 0.35;
+        cursor: default;
+    }
+    .rank-edit :focus-visible {
+        outline: 2px solid #f2b65c;
+        outline-offset: 2px;
+    }
     .card:focus-visible {
         outline: 2px solid #f2b65c;
         outline-offset: 3px;
@@ -1112,6 +1168,8 @@
             "https://cdn.shopify.com/s/files/1/0274/9631/files/pic9564394.jpg?v=1790164461&width=900",
         "endeavor-deep-sea":
             "https://cdn.shopify.com/s/files/1/0274/9631/files/pic6996584.jpg?v=1712896208&width=900",
+        "kingdom-come-deliverance":
+            "https://cdn.shopify.com/s/files/1/0274/9631/files/pic9666028.png?v=1783113275&width=900",
     };
 
     /* Extra photos for the expanded view, keyed by slug. The cover above is
@@ -1280,7 +1338,7 @@
         ],
         wavelength: [
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/wavelength-asmodee.webp?v=1788557762",
-            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/WAV01_5.jpg?v=1797518441",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/wavelength-asmodee-2.webp?v=1788557763",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/WAV01-image3_2000.jpg?v=1690494740",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/WAV01-image2_2000.jpg?v=1690494740",
         ],
@@ -1307,8 +1365,8 @@
         radlands: [
             "https://cdn.shopify.com/s/files/1/0274/9631/products/d26b8f890700--Radlands-Render-0-72eba1.jpg?v=1660015076",
             "https://cdn.shopify.com/s/files/1/0274/9631/products/d26b8f890700--Radlands-Render-3-3160eb.jpg?v=1660015089",
-            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/VR23924-2.jpg?v=1794530687",
-            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/VR23924-1.jpg?v=1794530687",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/radlands-cult-of-chrome-roxley-3.webp?v=1788683152",
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/33effa13ff91412b8ba48082f3ebdd0b.jpg?v=1790758838",
         ],
         "7-wonders-duel": [
             "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/ASM7DU-EN01_4_214b9bff-2b71-44f8-a37f-f428f3c104f3.jpg?v=1795080854",
@@ -1317,13 +1375,13 @@
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/SEV07-prodimages-image5_2000.jpg?v=1690494981",
         ],
         "feed-the-kraken": [
-            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/501811.jpg?v=1797293138",
+            "https://cdn.shopify.com/s/files/1/0274/9631/files/19395-feed-the-kraken-layout1_900x714_3ce57b95-949a-46ae-b322-69134c48c7e2.jpg?v=1744825333",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/501812.jpg?v=1797293138",
-            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/501813.jpg?v=1797293138",
+            "https://cdn.shopify.com/s/files/1/0274/9631/products/raw_c62798f8-bdbd-470d-bf5e-f06cd81cb7ac.jpg?v=1652867429",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/501814.jpg?v=1797293139",
         ],
         "avalon-the-riven-veil": [
-            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678578.jpg?v=1797823592",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678582.jpg?v=1797823591",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678579_221be0a1-0ef7-41bb-8e97-5b622e17a366.jpg?v=1797823591",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678581_c4cd5ba5-834e-47de-b13d-b36506b07986.jpg?v=1797823591",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678586_2e04dc4d-07c7-43a1-b407-eff413234ff2.jpg?v=1797823591",
@@ -1348,50 +1406,59 @@
             "https://i.nextmedia.com.au/Utils/ImageResizer.ashx?n=https%3a%2f%2fi.nextmedia.com.au%2fNews%2fcultured_swine6.jpg&q=80&w=1120&c=0&s=1",
         ],
         "pax-pamir-second-edition": [
-            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/e5ab1167a7b5468e8944fc11f7a1b1ec.jpg?v=1790758872",
+            "https://cdn.shopify.com/s/files/1/0220/5073/4144/files/PaxPamirSELifestyle-9.jpg?v=1742496587",
             "https://cdn.shopify.com/s/files/1/0220/5073/4144/products/1-PaxPamir-cards.png?v=1742496708",
             "https://cdn.shopify.com/s/files/1/0220/5073/4144/products/1-PaxPamir-Gameplay.png?v=1742496708",
             "https://cdn.shopify.com/s/files/1/0220/5073/4144/files/B07TDRZDFD.PT02.jpg?v=1742496708",
             "https://cdn.shopify.com/s/files/1/0220/5073/4144/files/PaxPamirSELifestyle-2.jpg?v=1742496781",
         ],
         "lost-ruins-of-arnak": [
-            "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/CGE00059.jpg?v=1691443451",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/42599/493204/Gamenerdzimage9999-4714__69541.1769625317.png?c=2",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/lost-ruins-of-arnak-czech-games-edition-2.jpg?v=1788498033",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/lost-ruins-of-arnak-czech-games-edition-3.jpg?v=1788498035",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/lost-ruins-of-arnak-czech-games-edition-4.jpg?v=1788498037",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/lost-ruins-of-arnak-czech-games-edition-6.jpg?v=1788498040",
         ],
         "pirates-of-maracaibo": [
-            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image0_2000.jpg?v=1778765963",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/204259/539228/CTGPOM01-6__19931.1781634120.png?c=2",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image2_2000.jpg?v=1778765963",
-            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image3_2000.jpg?v=1778765963",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/204259/539227/CTGPOM01-4__99290.1781634120.png?c=2",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image4_2000.jpg?v=1778765963",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image5_2000.jpg?v=1778765963",
         ],
         "greenwood": [
-            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/FEUFRE01_1.jpg?v=1796131941",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567038/Gamenerdzimages976__65455.1790198026.png?c=2",
             "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567042/Gamenerdzimages979__96354.1790198028.png?c=2",
             "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567043/Gamenerdzimages977__95330.1790198028.png?c=2",
             "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567041/Gamenerdzimages978__29199.1790198027.png?c=2",
             "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567039/Gamenerdzimages975__98749.1790198026.png?c=2",
         ],
         "endeavor-deep-sea": [
-            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/8d7a53b654fd493499839b880a60c0cd.jpg?v=1777266032",
-            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/d6dba2ce374d41079e862374979fbdaa.jpg?v=1777266032",
+            "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2025/02/img_5028-jpeg.jpg",
+            "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2025/02/img_5020-jpeg.jpg",
+            "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2025/02/img_5029-jpeg.jpg",
+            "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2025/02/img_5031-jpeg.jpg",
         ],
         "realm-of-reckoning": [
             "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-Box-Display.jpg?v=1782740922",
             "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-A.jpg?v=1782740922",
             "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-B.jpg?v=1782740922",
             "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-Zoom-A.jpg?v=1782740922",
-            "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-C.jpg?v=1782740922",
+            "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-MetalCoins-InPlay-B.jpg?v=1782741334",
         ],
         sail: [
-            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image0_2000.jpg?v=1706713370",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/181247/396733/Copy_of_Website_Image_Template_-_2025-04-22T134923.548__51128.1745348268.png?c=2",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image4_2000.jpg?v=1706713370",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image3_2000.jpg?v=1706713370",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image2_2000.jpg?v=1706713370",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image1_2000.jpg?v=1706713370",
+        ],
+        "kingdom-come-deliverance": [
+            "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-7.jpg",
+            "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-3.jpg",
+            "https://boardgamesorted.co.uk/images/reviews/kingdom-come-deliverance-board-1200.webp",
+            "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-5.jpg",
+            "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-10.jpg",
         ],
     };
 
@@ -1863,7 +1930,22 @@
             tags: ["long", "solo"],
             blurb: "Run a research institute, explore the deep, look after the fish.",
         },
+        {
+            name: "Kingdom Come: Deliverance",
+            color: "#7FB4DE",
+            players: "1–4",
+            time: "120–320 min",
+            w: 58,
+            h: 212,
+            tags: ["long", "solo"],
+            blurb: "Start as a nobody in 1403 Bohemia. Become a knight, or a really good thief.",
+        },
     ];
+
+    /* Wishlist ranking, most wanted first, as the slugs used in the lists
+       above (for example "feed-the-kraken"). Anything left out has no number
+       and comes after the ranked ones, alphabetically. */
+    const WISH_RANK = [];
 
     [GAMES, WISHLIST].forEach(function (list) {
         list.sort(function (a, b) {
@@ -1920,6 +2002,7 @@
         "pirates-of-maracaibo": "medium",
         "greenwood": "heavy",
         "endeavor-deep-sea": "medium",
+        "kingdom-come-deliverance": "heavy",
     };
     const MODE = {
         "eldritch-horror": "coop",
@@ -2016,6 +2099,8 @@
             "https://boardgamegeek.com/boardgame/469383/greenwood",
         "endeavor-deep-sea":
             "https://boardgamegeek.com/boardgame/367966/endeavor-deep-sea",
+        "kingdom-come-deliverance":
+            "https://boardgamegeek.com/boardgame/473897/kingdom-come-deliverance-the-board-game",
     };
 
     /* Longer descriptions shown in the expanded view, keyed by slug. */
@@ -2102,6 +2187,8 @@
             "Greenwood is sold as a sanctuary for magical animals and a lovely place for a holiday. It isn't. You're a primal spirit leading companions into the forest to rescue mystical creatures from the druids who run the place. Each turn you use your own companions' abilities, borrow someone else's, or send a companion into the woods. It runs over three nights, and the highest score wins.",
         "endeavor-deep-sea":
             "You run an independent ocean research institute: hire specialists, explore new depths, go on dives, publish papers and launch conservation projects. You start with just a few actions and steadily unlock more, so the last rounds feel huge next to the first. There's a full co-op mode as well as the competitive one, and it won the 2025 Kennerspiel des Jahres.",
+        "kingdom-come-deliverance":
+            "The board game version of the medieval video game, set in Bohemia in 1403. You start as a commoner with not much more than a simple dagger, then spend five in-game days training, making friends, fighting, or stealing everything that isn't nailed down. It mixes deckbuilding with a big open map, and nobody attacks anyone else: you each chase your own story and the most points wins. It's long, roughly 90 minutes per player, so save it for a whole day.",
     };
 
     const TAG_LABEL = {
@@ -2679,12 +2766,128 @@
         });
     });
     const wishGrid = document.getElementById("wishgrid");
+    const wishCards = new Map(); // slug -> card
     WISHLIST.forEach(function (g) {
-        addCard(g, wishGrid);
+        wishCards.set(slugify(g.name), addCard(g, wishGrid));
     });
     document.getElementById("wish-empty").hidden = WISHLIST.length > 0;
 
-    /* The bar along the bottom while editing photos. */
+    /* Wishlist ranking. While editing, your order is kept in this browser
+       until a new WISH_RANK is published, which then takes over. */
+    function wishOnly(slugs) {
+        return slugs.filter(function (slug, i) {
+            return wishCards.has(slug) && slugs.indexOf(slug) === i;
+        });
+    }
+    const publishedRank = wishOnly(WISH_RANK);
+    let ranking = publishedRank.slice();
+    try {
+        const saved = JSON.parse(store.get("wishRank"));
+        if (saved && saved.base === publishedRank.join())
+            ranking = wishOnly(saved.order);
+    } catch (e) {}
+
+    function setRank(slug, to) {
+        ranking = ranking.filter(function (s) {
+            return s !== slug;
+        });
+        if (to >= 0) ranking.splice(to, 0, slug);
+        store.set(
+            "wishRank",
+            JSON.stringify({ base: publishedRank.join(), order: ranking }),
+        );
+        const before = new Map();
+        wishCards.forEach(function (card) {
+            before.set(card, card.getBoundingClientRect());
+        });
+        showRanking();
+        updateEditBar();
+        // Slide the cards from where they were, so you can see what moved.
+        if (calm.matches) return;
+        before.forEach(function (was, card) {
+            const now = card.getBoundingClientRect();
+            const x = was.left - now.left;
+            const y = was.top - now.top;
+            if (x || y)
+                card.animate(
+                    [
+                        { transform: "translate(" + x + "px," + y + "px)" },
+                        { transform: "none" },
+                    ],
+                    { duration: 320, easing: "cubic-bezier(0.3, 0, 0.15, 1)" },
+                );
+        });
+    }
+
+    function rankControls(g, slug, card) {
+        const at = ranking.indexOf(slug);
+        const row = document.createElement("div");
+        row.className = "rank-edit";
+        ["click", "keydown"].forEach(function (type) {
+            row.addEventListener(type, function (e) {
+                e.stopPropagation(); // don't open the game
+            });
+        });
+        function change(to, control) {
+            setRank(slug, to);
+            const row = card.querySelector(".rank-edit");
+            let el = row.querySelector(control);
+            if (el.disabled) el = row.querySelector("select");
+            el.focus({ preventScroll: true });
+        }
+        const select = document.createElement("select");
+        select.setAttribute("aria-label", "Rank for " + g.name);
+        select.add(new Option("Not ranked", "-1"));
+        const places = ranking.length + (at < 0 ? 1 : 0);
+        for (let i = 0; i < places; i++)
+            select.add(new Option("Rank " + (i + 1), String(i)));
+        select.value = String(at);
+        select.addEventListener("change", function () {
+            change(Number(select.value), "select");
+        });
+        row.appendChild(select);
+        [
+            ["up", "↑", at < 0 ? ranking.length : at - 1, at === 0],
+            ["down", "↓", at + 1, at < 0 || at === ranking.length - 1],
+        ].forEach(function (a) {
+            const btn = document.createElement("button");
+            btn.className = a[0];
+            btn.textContent = a[1];
+            btn.setAttribute("aria-label", "Move " + g.name + " " + a[0]);
+            btn.disabled = a[3];
+            btn.addEventListener("click", function () {
+                change(a[2], "." + a[0]);
+            });
+            row.appendChild(btn);
+        });
+        return row;
+    }
+
+    function showRanking() {
+        const rest = [];
+        WISHLIST.forEach(function (g) {
+            const slug = slugify(g.name);
+            const card = wishCards.get(slug);
+            card.querySelectorAll(".rank, .rank-edit").forEach(function (el) {
+                el.remove();
+            });
+            const at = ranking.indexOf(slug);
+            if (at > -1) {
+                const badge = document.createElement("span");
+                badge.className = "rank" + (at < 3 ? " top" : "");
+                badge.setAttribute("aria-label", "Wishlist rank " + (at + 1));
+                badge.textContent = at + 1;
+                card.querySelector(".cover").appendChild(badge);
+            } else rest.push(slug);
+            if (editing) card.appendChild(rankControls(g, slug, card));
+        });
+        ranking.concat(rest).forEach(function (slug) {
+            wishGrid.appendChild(wishCards.get(slug));
+        });
+    }
+    showRanking();
+
+    /* The bar along the bottom while editing. */
     const editBar = document.createElement("div");
     editBar.className = "edit-bar";
     editBar.innerHTML =
@@ -2706,20 +2909,41 @@
         });
         return lines;
     }
+    function rankChanged() {
+        return ranking.join() !== publishedRank.join();
+    }
+    function rankList() {
+        return ranking.map(function (slug, i) {
+            return i + 1 + ". " + wishCards.get(slug).querySelector("h2").textContent;
+        });
+    }
     function updateEditBar() {
         const n = removedList().length;
+        const news = [];
+        if (n) news.push(n + (n === 1 ? " photo" : " photos") + " removed");
+        if (rankChanged()) news.push("ranking changed");
         editBar.hidden = !editing;
         document.body.classList.toggle("editing", editing);
-        copyList.hidden = !n;
+        copyList.hidden = !news.length;
         copyList.textContent = "Copy list";
-        editBar.querySelector("p").textContent = n
-            ? n + (n === 1 ? " photo" : " photos") + " removed"
-            : "Open a game to remove photos";
+        editBar.querySelector("p").textContent =
+            news.join(", ") ||
+            "Open a game to remove photos, or rank your wishlist";
     }
     copyList.addEventListener("click", function () {
-        const text =
-            "Replace these photos on the board games site:\n" +
-            removedList().join("\n");
+        const photos = removedList();
+        const parts = [];
+        if (photos.length)
+            parts.push(
+                "Replace these photos on the board games site:\n" +
+                    photos.join("\n"),
+            );
+        if (rankChanged())
+            parts.push(
+                "Rank my wishlist on the board games site:\n" +
+                    (rankList().join("\n") || "(no ranking)"),
+            );
+        const text = parts.join("\n\n");
         function byHand() {
             window.prompt("Copy this list:", text);
         }
@@ -2734,6 +2958,7 @@
         const url = new URL(location.href);
         url.searchParams.delete("edit");
         history.replaceState(null, "", url);
+        showRanking();
         updateEditBar();
     });
     updateEditBar();
