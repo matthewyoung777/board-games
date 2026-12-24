@@ -605,6 +605,142 @@
         outline: 2px solid #f2b65c;
         outline-offset: 2px;
     }
+    /* Photo editing, only after opening the site with ?edit */
+    .photo-edit {
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        right: 0;
+        bottom: 12px;
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        pointer-events: none;
+    }
+    .edit-btn {
+        padding: 10px 16px;
+        border: 1.5px solid rgba(246, 239, 228, 0.35);
+        border-radius: 999px;
+        background: rgba(20, 12, 32, 0.88);
+        color: var(--cream);
+        font:
+            700 14px/1 "Karla",
+            sans-serif;
+        cursor: pointer;
+        pointer-events: auto;
+    }
+    .edit-btn:hover {
+        background: #000;
+    }
+    .edit-btn:focus-visible {
+        outline: 2px solid #f2b65c;
+        outline-offset: 2px;
+    }
+    .edit-bar {
+        position: fixed;
+        z-index: 40;
+        left: 50%;
+        bottom: 16px;
+        transform: translateX(-50%);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: max-content;
+        max-width: calc(100% - 24px);
+        padding: 12px 14px 12px 20px;
+        border: 1px solid #5b4780;
+        border-radius: 18px;
+        background: var(--ink-2);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+        font-size: 14px;
+    }
+    .edit-bar p {
+        margin: 0 8px 0 0;
+    }
+    body.editing .wrap {
+        padding-bottom: 130px;
+    }
+
+    /* Phones keep the compact version above. Tablets get a wider one, and
+       computers a big photo with the details beside it. */
+    @media (min-width: 641px) and (min-height: 600px) {
+        .modal {
+            width: min(620px, 100%);
+        }
+        .modal h2 {
+            font-size: 38px;
+        }
+        .modal .meta {
+            font-size: 14px;
+        }
+        .modal .blurb {
+            font-size: 17px;
+        }
+    }
+    @media (min-width: 900px) and (min-height: 600px) {
+        .modal {
+            width: min(1240px, 100%);
+        }
+        .modal-body {
+            display: grid;
+            /* The photo is square, so its width also has to fit the height. */
+            grid-template-columns: min(56%, 100vh - 210px) minmax(0, 1fr);
+            gap: 44px;
+            padding: 32px;
+        }
+        .modal-pics {
+            min-width: 0;
+        }
+        .modal .cover,
+        .thumbs {
+            margin-bottom: 0;
+        }
+        .modal .cover .initials {
+            font-size: 120px;
+        }
+        .thumbs {
+            margin-top: 12px;
+        }
+        .thumb {
+            flex-basis: 76px;
+            height: 76px;
+        }
+        .photo-nav {
+            width: 48px;
+            height: 48px;
+            margin-top: -24px;
+            font-size: 30px;
+        }
+        .modal-info {
+            align-self: center;
+            padding: 44px 16px 12px 0;
+        }
+        .modal h2 {
+            font-size: clamp(40px, 4vw, 54px);
+            margin-bottom: 12px;
+        }
+        .modal .meta {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .modal .blurb {
+            font-size: 18px;
+            line-height: 1.65;
+            margin-bottom: 24px;
+        }
+        .modal .tag {
+            font-size: 13px;
+        }
+        .modal-close {
+            top: 16px;
+            right: 16px;
+            width: 44px;
+            height: 44px;
+            font-size: 24px;
+        }
+    }
     body.modal-open {
         overflow: hidden;
     }
@@ -1213,6 +1349,10 @@
         ],
         "pax-pamir-second-edition": [
             "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/e5ab1167a7b5468e8944fc11f7a1b1ec.jpg?v=1790758872",
+            "https://cdn.shopify.com/s/files/1/0220/5073/4144/products/1-PaxPamir-cards.png?v=1742496708",
+            "https://cdn.shopify.com/s/files/1/0220/5073/4144/products/1-PaxPamir-Gameplay.png?v=1742496708",
+            "https://cdn.shopify.com/s/files/1/0220/5073/4144/files/B07TDRZDFD.PT02.jpg?v=1742496708",
+            "https://cdn.shopify.com/s/files/1/0220/5073/4144/files/PaxPamirSELifestyle-2.jpg?v=1742496781",
         ],
         "lost-ruins-of-arnak": [
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/CGE00059.jpg?v=1691443451",
@@ -1230,10 +1370,28 @@
         ],
         "greenwood": [
             "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/FEUFRE01_1.jpg?v=1796131941",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567042/Gamenerdzimages979__96354.1790198028.png?c=2",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567043/Gamenerdzimages977__95330.1790198028.png?c=2",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567041/Gamenerdzimages978__29199.1790198027.png?c=2",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567039/Gamenerdzimages975__98749.1790198026.png?c=2",
         ],
         "endeavor-deep-sea": [
             "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/8d7a53b654fd493499839b880a60c0cd.jpg?v=1777266032",
             "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/d6dba2ce374d41079e862374979fbdaa.jpg?v=1777266032",
+        ],
+        "realm-of-reckoning": [
+            "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-Box-Display.jpg?v=1782740922",
+            "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-A.jpg?v=1782740922",
+            "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-B.jpg?v=1782740922",
+            "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-Zoom-A.jpg?v=1782740922",
+            "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-C.jpg?v=1782740922",
+        ],
+        sail: [
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image0_2000.jpg?v=1706713370",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image4_2000.jpg?v=1706713370",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image3_2000.jpg?v=1706713370",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image2_2000.jpg?v=1706713370",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image1_2000.jpg?v=1706713370",
         ],
     };
 
@@ -2099,15 +2257,26 @@
     }
 
     let stepPhoto = null;
+    let shownPhoto = null; // link of the photo on show in the modal
+    const roomy = matchMedia("(min-width: 641px) and (min-height: 600px)");
 
     function sized(url, width) {
+        // Two of the photo hosts have their own way of asking for a size.
+        if (url.indexOf("bigcommerce.com") > -1) {
+            const size = width <= 160 ? "160w" : width <= 960 ? "960w" : "1280w";
+            return url.replace(/\/stencil\/[^/]+\//, "/stencil/" + size + "/");
+        }
+        if (url.indexOf("nextmedia.com.au") > -1)
+            return url.replace(/&w=\d+/, "&w=" + width);
         return url + (url.indexOf("?") > -1 ? "&" : "?") + "width=" + width;
     }
 
     /* Thumbnails and arrows that swap the big picture in the modal. */
     function addGallery(g, gslug, cover) {
         stepPhoto = null;
-        const photos = PHOTOS[gslug] || [];
+        const kept = keptPhotos(gslug);
+        const photos = kept.slice(1);
+        shownPhoto = kept[0];
         if (!photos.length) return;
 
         const big = document.createElement("img");
@@ -2124,13 +2293,14 @@
 
         function show(item) {
             current = item;
+            shownPhoto = item.url || kept[0];
             items.forEach(function (it) {
                 it.btn.setAttribute("aria-pressed", String(it === item));
             });
             big.classList.remove("loaded");
             if (item.url) {
                 big.alt = item.label;
-                big.src = sized(item.url, 900);
+                big.src = sized(item.url, roomy.matches ? 1400 : 900);
                 cover.appendChild(big);
             } else {
                 big.remove();
@@ -2200,6 +2370,52 @@
         show(items[0]);
     }
 
+    /* Remove / undo buttons on the photo, while editing. */
+    function addPhotoEditing(g, gslug, card, cover) {
+        const row = document.createElement("div");
+        row.className = "photo-edit";
+        function button(label, action) {
+            const btn = document.createElement("button");
+            btn.className = "edit-btn";
+            btn.textContent = label;
+            btn.addEventListener("click", function () {
+                action();
+                store.set("removedPhotos", JSON.stringify(removed));
+                setCover(g, card);
+                fillPhotos(g, gslug, card);
+                updateEditBar();
+                (modalBody.querySelector(".edit-btn") || modalClose).focus();
+            });
+            row.appendChild(btn);
+        }
+        if (shownPhoto)
+            button("Remove photo", function () {
+                removed.push(shownPhoto);
+            });
+        const gone = removedFrom(gslug);
+        if (gone.length)
+            button("Undo", function () {
+                removed.splice(removed.indexOf(gone[gone.length - 1]), 1);
+            });
+        cover.appendChild(row);
+    }
+
+    function fillPhotos(g, gslug, card) {
+        const pics = modalBody.querySelector(".modal-pics");
+        pics.textContent = "";
+        // Reuse the card's cover so an already-loaded image carries over.
+        const cover = card.querySelector(".cover").cloneNode(true);
+        // A copy of a picture that's still loading has to reveal itself.
+        const img = cover.querySelector("img");
+        if (img)
+            img.addEventListener("load", function () {
+                img.classList.add("loaded");
+            });
+        pics.appendChild(cover);
+        addGallery(g, gslug, cover);
+        if (editing) addPhotoEditing(g, gslug, card, cover);
+    }
+
     function openModal(g, card, spine) {
         stopPicking();
         endFlight();
@@ -2219,6 +2435,7 @@
             : "";
         modal.style.setProperty("--c", g.color);
         modalBody.innerHTML =
+            "<div class='modal-pics'></div><div class='modal-info'>" +
             "<h2 id='modal-title'>" +
             g.name +
             "</h2>" +
@@ -2233,11 +2450,9 @@
             "<div class='taglist'>" +
             tagChips +
             "</div>" +
-            bggLink;
-        // Reuse the card's cover so an already-loaded image carries over.
-        const cover = card.querySelector(".cover").cloneNode(true);
-        modalBody.insertBefore(cover, modalBody.firstChild);
-        addGallery(g, gslug, cover);
+            bggLink +
+            "</div>";
+        fillPhotos(g, gslug, card);
         backdrop.classList.add("open");
         document.body.classList.add("modal-open");
         modalBody.scrollTop = 0;
@@ -2330,6 +2545,51 @@
             });
     }
 
+    /* Photos you've removed while editing. The site is only files, so this is
+       remembered in your own browser; "Copy list" gives you the links to
+       replace for everyone. Removing a cover promotes the next photo. */
+    const store = {
+        get: function (key) {
+            try {
+                return localStorage.getItem(key);
+            } catch (e) {
+                return null;
+            }
+        },
+        set: function (key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch (e) {}
+        },
+    };
+    let removed = [];
+    try {
+        const saved = JSON.parse(store.get("removedPhotos"));
+        if (Array.isArray(saved)) removed = saved;
+    } catch (e) {}
+    if (new URLSearchParams(location.search).has("edit"))
+        store.set("editPhotos", "on");
+    let editing =
+        store.get("editPhotos") === "on" ||
+        new URLSearchParams(location.search).has("edit");
+
+    function allPhotos(slug) {
+        return [(COVERS[slug] || "").trim()]
+            .concat(PHOTOS[slug] || [])
+            .filter(Boolean);
+    }
+    function keptPhotos(slug) {
+        return allPhotos(slug).filter(function (url) {
+            return removed.indexOf(url) < 0;
+        });
+    }
+    function removedFrom(slug) {
+        const all = allPhotos(slug);
+        return removed.filter(function (url) {
+            return all.indexOf(url) > -1;
+        });
+    }
+
     function addCard(g, target) {
         const slug = slugify(g.name);
 
@@ -2373,10 +2633,21 @@
         });
 
         target.appendChild(c);
+        setCover(g, c);
+        return c;
+    }
 
-        const url = (COVERS[slug] || "").trim();
+    function setCover(g, card) {
+        const slug = slugify(g.name);
+        const cover = card.querySelector(".cover");
+        const old = cover.querySelector("img");
+        if (old) old.remove();
+
+        const original = (COVERS[slug] || "").trim();
+        const url = keptPhotos(slug)[0];
+        if (!url && allPhotos(slug).length) return; // all removed: plain tile
         const sources = url
-            ? [url]
+            ? [url === original ? url : sized(url, 900)]
             : EXT.map(function (e) {
                   return "covers/" + slug + e;
               });
@@ -2394,10 +2665,9 @@
             if (n < sources.length) img.src = sources[n];
             else img.remove();
         });
-        if (g.zoom) img.style.transform = "scale(" + g.zoom + ")";
+        if (g.zoom && url === original) img.style.transform = "scale(" + g.zoom + ")";
         img.src = sources[0];
-        c.querySelector(".cover").appendChild(img);
-        return c;
+        cover.appendChild(img);
     }
 
     GAMES.forEach(function (g) {
@@ -2413,6 +2683,60 @@
         addCard(g, wishGrid);
     });
     document.getElementById("wish-empty").hidden = WISHLIST.length > 0;
+
+    /* The bar along the bottom while editing photos. */
+    const editBar = document.createElement("div");
+    editBar.className = "edit-bar";
+    editBar.innerHTML =
+        "<p role='status'></p>" +
+        "<button class='edit-btn'>Copy list</button>" +
+        "<button class='edit-btn'>Done</button>";
+    document.body.appendChild(editBar);
+    const copyList = editBar.querySelectorAll("button")[0];
+
+    function removedList() {
+        const lines = [];
+        GAMES.concat(WISHLIST).forEach(function (g) {
+            const slug = slugify(g.name);
+            removedFrom(slug).forEach(function (url) {
+                const kind =
+                    url === (COVERS[slug] || "").trim() ? " (cover)" : "";
+                lines.push(g.name + kind + ": " + url);
+            });
+        });
+        return lines;
+    }
+    function updateEditBar() {
+        const n = removedList().length;
+        editBar.hidden = !editing;
+        document.body.classList.toggle("editing", editing);
+        copyList.hidden = !n;
+        copyList.textContent = "Copy list";
+        editBar.querySelector("p").textContent = n
+            ? n + (n === 1 ? " photo" : " photos") + " removed"
+            : "Open a game to remove photos";
+    }
+    copyList.addEventListener("click", function () {
+        const text =
+            "Replace these photos on the board games site:\n" +
+            removedList().join("\n");
+        function byHand() {
+            window.prompt("Copy this list:", text);
+        }
+        if (!navigator.clipboard) return byHand();
+        navigator.clipboard.writeText(text).then(function () {
+            copyList.textContent = "Copied";
+        }, byHand);
+    });
+    editBar.querySelectorAll("button")[1].addEventListener("click", function () {
+        editing = false;
+        store.set("editPhotos", "off");
+        const url = new URL(location.href);
+        url.searchParams.delete("edit");
+        history.replaceState(null, "", url);
+        updateEditBar();
+    });
+    updateEditBar();
 
     /* "Pick for us": a highlight runs along whatever is left on the shelf,
        slows down, and the box it stops on slides out and opens. */
