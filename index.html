@@ -66,8 +66,51 @@
         margin: 0 auto;
     }
 
+    [hidden] {
+        display: none !important;
+    }
+
     header {
-        padding: 60px 0 34px;
+        padding: 44px 0 34px;
+    }
+    .tabs {
+        display: flex;
+        gap: 26px;
+        margin: 0 0 40px;
+        border-bottom: 1px solid #46345f;
+    }
+    .tab {
+        font:
+            600 18px/1 "Baloo 2",
+            sans-serif;
+        color: var(--lilac);
+        text-decoration: none;
+        padding: 10px 2px 12px;
+        margin-bottom: -1px;
+        border-bottom: 3px solid transparent;
+        transition:
+            color 0.18s,
+            border-color 0.18s;
+    }
+    .tab:hover {
+        color: var(--cream);
+    }
+    .tab[aria-current="true"] {
+        color: var(--cream);
+        border-color: #f2b65c;
+    }
+    .tab:focus-visible {
+        outline: 2px solid #f2b65c;
+        outline-offset: 3px;
+        border-radius: 3px;
+    }
+    .empty {
+        margin: 0;
+        padding: 56px 20px;
+        border: 2px dashed #4c3a69;
+        border-radius: var(--radius);
+        text-align: center;
+        color: var(--lilac);
     }
     .eyebrow {
         font-family: "Oswald", sans-serif;
@@ -667,7 +710,10 @@
     }
     @media (max-width: 560px) {
         header {
-            padding-top: 40px;
+            padding-top: 24px;
+        }
+        .tabs {
+            margin-bottom: 30px;
         }
         .grid {
             margin-top: 34px;
@@ -677,14 +723,21 @@
 
 <div class="wrap">
     <header>
+        <nav class="tabs" aria-label="Lists">
+            <a class="tab" href="#shelf" data-view="shelf">My shelf</a>
+            <a class="tab" href="#wishlist" data-view="wishlist">Wishlist</a>
+        </nav>
         <p class="eyebrow">Board Games</p>
-        <h1>Everything on <em>my shelf</em></h1>
-        <p class="lede">
+        <h1>Everything on <em id="list-name">my shelf</em></h1>
+        <p class="lede" data-in="wishlist" hidden>
+            The ones that got away, so far.
+        </p>
+        <p class="lede" data-in="shelf">
             Pick a box. Filter by what the night actually looks like — twenty
             minutes to kill, a full evening, or nine people who all showed up.
         </p>
 
-        <div class="filters" role="group" aria-label="Filter games">
+        <div class="filters" data-in="shelf" role="group" aria-label="Filter games">
             <div class="fgroup">
                 <span class="fgroup-label">Length</span>
                 <button
@@ -810,18 +863,25 @@
                 </button>
             </div>
         </div>
-        <div class="pickrow">
+        <div class="pickrow" data-in="shelf">
             <button class="pick" id="pick" type="button">Pick for us</button>
             <p class="count" id="count" role="status"></p>
         </div>
     </header>
 
-    <div class="shelf">
+    <div class="shelf" data-in="shelf">
         <div class="kallax" id="boxes"></div>
         <p class="shelf-note" id="shelf-note">Tap a box to open it</p>
     </div>
 
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid" data-in="shelf"></div>
+
+    <div data-in="wishlist" hidden>
+        <div class="grid" id="wishgrid"></div>
+        <p class="empty" id="wish-empty" hidden>
+            Nothing on the wishlist yet. Suspicious.
+        </p>
+    </div>
 
     <footer></footer>
 </div>
@@ -1442,8 +1502,15 @@
         },
     ];
 
-    GAMES.sort(function (a, b) {
-        return a.name.localeCompare(b.name);
+    /* Games to get one day. Same format as GAMES, and the lists above and
+       below (covers, photos, weight, links...) work for these too, so once
+       you own one, just move its entry up into GAMES. */
+    const WISHLIST = [];
+
+    [GAMES, WISHLIST].forEach(function (list) {
+        list.sort(function (a, b) {
+            return a.name.localeCompare(b.name);
+        });
     });
 
     /* Complexity (light/medium/heavy) and play style (coop/competitive),
@@ -1494,7 +1561,7 @@
         monikers: "coop",
         "poetry-for-neanderthals-nsfw-edition": "coop",
     };
-    GAMES.forEach(function (g) {
+    GAMES.concat(WISHLIST).forEach(function (g) {
         const s = slugify(g.name);
         if (g.players === "2") g.tags.push("duo"); // made for exactly two
         g.tags.push(WEIGHT[s] || "medium");
@@ -2001,19 +2068,11 @@
             });
     }
 
-    GAMES.forEach(function (g, i) {
-        const id = "g" + i;
+    function addCard(g, target) {
         const slug = slugify(g.name);
-
-        const b = slots.get(g);
-        b.dataset.tags = g.tags.join(" ");
-        b.addEventListener("click", function () {
-            openModal(g, c, b);
-        });
 
         const c = document.createElement("article");
         c.className = "card";
-        c.id = id;
         c.style.setProperty("--c", g.color);
         c.dataset.tags = g.tags.join(" ");
         c.tabIndex = 0;
@@ -2051,7 +2110,7 @@
             }
         });
 
-        grid.appendChild(c);
+        target.appendChild(c);
 
         const url = (COVERS[slug] || "").trim();
         const sources = url
@@ -2076,7 +2135,22 @@
         if (g.zoom) img.style.transform = "scale(" + g.zoom + ")";
         img.src = sources[0];
         c.querySelector(".cover").appendChild(img);
+        return c;
+    }
+
+    GAMES.forEach(function (g) {
+        const c = addCard(g, grid);
+        const b = slots.get(g);
+        b.dataset.tags = g.tags.join(" ");
+        b.addEventListener("click", function () {
+            openModal(g, c, b);
+        });
     });
+    const wishGrid = document.getElementById("wishgrid");
+    WISHLIST.forEach(function (g) {
+        addCard(g, wishGrid);
+    });
+    document.getElementById("wish-empty").hidden = WISHLIST.length > 0;
 
     /* "Pick for us": a highlight runs along whatever is left on the shelf,
        slows down, and the box it stops on slides out and opens. */
@@ -2156,7 +2230,7 @@
                 return f !== "all";
             });
         let n = 0;
-        document.querySelectorAll(".spine, .card").forEach(function (el) {
+        document.querySelectorAll(".spine, #grid .card").forEach(function (el) {
             const tags = el.dataset.tags.split(" ");
             const match = wanted.every(function (f) {
                 return tags.indexOf(f) > -1;
@@ -2191,4 +2265,21 @@
     });
 
     apply();
+
+    /* The tabs are plain #links, so Back works and either can be shared. */
+    function showView() {
+        const view = location.hash === "#wishlist" ? "wishlist" : "shelf";
+        stopPicking();
+        if (backdrop.classList.contains("open")) closeModal();
+        document.querySelectorAll("[data-in]").forEach(function (el) {
+            el.hidden = el.dataset.in !== view;
+        });
+        document.querySelectorAll(".tab").forEach(function (tab) {
+            tab.setAttribute("aria-current", String(tab.dataset.view === view));
+        });
+        document.getElementById("list-name").textContent =
+            view === "wishlist" ? "my wishlist" : "my shelf";
+    }
+    window.addEventListener("hashchange", showView);
+    showView();
 </script>
