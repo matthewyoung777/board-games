@@ -1349,6 +1349,10 @@
         ],
         "pax-pamir-second-edition": [
             "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/e5ab1167a7b5468e8944fc11f7a1b1ec.jpg?v=1790758872",
+            "https://cdn.shopify.com/s/files/1/0220/5073/4144/products/1-PaxPamir-cards.png?v=1742496708",
+            "https://cdn.shopify.com/s/files/1/0220/5073/4144/products/1-PaxPamir-Gameplay.png?v=1742496708",
+            "https://cdn.shopify.com/s/files/1/0220/5073/4144/files/B07TDRZDFD.PT02.jpg?v=1742496708",
+            "https://cdn.shopify.com/s/files/1/0220/5073/4144/files/PaxPamirSELifestyle-2.jpg?v=1742496781",
         ],
         "lost-ruins-of-arnak": [
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/CGE00059.jpg?v=1691443451",
@@ -1366,10 +1370,28 @@
         ],
         "greenwood": [
             "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/FEUFRE01_1.jpg?v=1796131941",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567042/Gamenerdzimages979__96354.1790198028.png?c=2",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567043/Gamenerdzimages977__95330.1790198028.png?c=2",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567041/Gamenerdzimages978__29199.1790198027.png?c=2",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567039/Gamenerdzimages975__98749.1790198026.png?c=2",
         ],
         "endeavor-deep-sea": [
             "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/8d7a53b654fd493499839b880a60c0cd.jpg?v=1777266032",
             "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/d6dba2ce374d41079e862374979fbdaa.jpg?v=1777266032",
+        ],
+        "realm-of-reckoning": [
+            "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-Box-Display.jpg?v=1782740922",
+            "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-A.jpg?v=1782740922",
+            "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-B.jpg?v=1782740922",
+            "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-Zoom-A.jpg?v=1782740922",
+            "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-C.jpg?v=1782740922",
+        ],
+        sail: [
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image0_2000.jpg?v=1706713370",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image4_2000.jpg?v=1706713370",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image3_2000.jpg?v=1706713370",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image2_2000.jpg?v=1706713370",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image1_2000.jpg?v=1706713370",
         ],
     };
 
@@ -2239,6 +2261,13 @@
     const roomy = matchMedia("(min-width: 641px) and (min-height: 600px)");
 
     function sized(url, width) {
+        // Two of the photo hosts have their own way of asking for a size.
+        if (url.indexOf("bigcommerce.com") > -1) {
+            const size = width <= 160 ? "160w" : width <= 960 ? "960w" : "1280w";
+            return url.replace(/\/stencil\/[^/]+\//, "/stencil/" + size + "/");
+        }
+        if (url.indexOf("nextmedia.com.au") > -1)
+            return url.replace(/&w=\d+/, "&w=" + width);
         return url + (url.indexOf("?") > -1 ? "&" : "?") + "width=" + width;
     }
 
