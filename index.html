@@ -14,7 +14,7 @@
 <meta property="og:title" content="Everything on the shelf" />
 <meta
     property="og:description"
-    content="Twenty-five board games, 1 to 12 players, ten minutes to four hours. Filter by length, group size, co-op vs competitive, and complexity — then pick a box."
+    content="Thirty-five board games, 1 to 20 players, ten minutes to four hours. Filter by length, group size, co-op vs competitive, and complexity — then pick a box."
 />
 <meta
     property="og:image"
@@ -24,7 +24,7 @@
 <meta name="twitter:title" content="Everything on the shelf" />
 <meta
     name="twitter:description"
-    content="Twenty-five board games. Filter by length, group size, co-op vs competitive, and complexity."
+    content="Thirty-five board games. Filter by length, group size, co-op vs competitive, and complexity."
 />
 <meta
     name="twitter:image"
@@ -892,6 +892,14 @@
         background: #fff;
         transform: none !important;
     }
+    /* Cut-out covers sit on the game's own colour. */
+    .cover img[src^="covers/"] {
+        background: none;
+    }
+    .cover:has(> img.loaded) > .initials,
+    .cover:has(> img.loaded) > .fname {
+        visibility: hidden;
+    }
     .cover img.loaded {
         opacity: 1;
     }
@@ -1152,7 +1160,7 @@
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/ZMGLLS0101-image0_2000.jpg?v=1743784218&width=900",
         wingspan:
             "https://orionmagazine.org/wp-content/uploads/2023/11/faith-wingspan-featured--1554x888.jpg",
-        anomia: "https://i5.walmartimages.com/asr/3fdec4a7-e9c0-4842-aa6b-2be8bf19e30a.45df73673ce9fcffa16d1d8a03642403.png?odnHeight=768&odnWidth=768&odnBg=FFFFFF",
+        anomia: "covers/anomia.webp",
         "eldritch-horror":
             "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4089610/582b694f1bcea665e48edbb20d02222bf7a331ec/capsule_616x353.jpg?t=1776102309",
         "one-night-werewolf":
@@ -1169,12 +1177,12 @@
         "dice-throne":
             "https://gugimages.s3.us-east-2.amazonaws.com/wp-content/uploads/2019/01/22022814/dice-throne-s2-featured.jpg",
         codenames:
-            "https://timelesstoys.com/cdn/shop/files/czech-games-cooperative-games-codenames-40137223995634.jpg?v=1708204493",
+            "covers/codenames.webp",
         "castles-of-burgundy":
             "https://m.media-amazon.com/images/I/81GOUBVPusL._AC_UF894,1000_QL80_.jpg",
         "ransom-notes":
-            "https://www.hamleys.com/media/catalog/product/r/a/ransom_notes_1011004_a.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&canvas=:",
-        wavelength: "https://m.media-amazon.com/images/I/91jxT2HWS-L.jpg",
+            "covers/ransom-notes.webp",
+        wavelength: "covers/wavelength.webp",
         "red-rising":
             "https://m.media-amazon.com/images/I/81t6LWPW0mL._AC_SL1500_.jpg",
         scythe: "https://scytheboardgame.com/ws/media-library/4d37bebc81d7b9d29bde2274ccd2b719/scythe-basic-view.jpg",
@@ -1188,7 +1196,7 @@
         cascadia:
             "https://cdn.shopify.com/s/files/1/0274/9631/products/pic5100691.jpg?v=1619494607&width=900",
         monikers:
-            "https://cdn.shopify.com/s/files/1/0274/9631/files/CMYKMONIK_1-Z.jpg?v=1784413417&width=900",
+            "covers/monikers.webp",
         "parks-europe":
             "https://cdn.shopify.com/s/files/1/0274/9631/files/raw_adab427b-09cf-483b-8dbb-906cd28eb6ab.png?v=1785379657&width=900",
         "poetry-for-neanderthals-nsfw-edition":
@@ -1197,7 +1205,7 @@
         "herd-mentality":
             "https://cdn.shopify.com/s/files/1/0525/4565/0856/files/HERD_PACKSHOT_1.5x.png?v=1726732836&width=900",
         radlands:
-            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/ca91bc05b4f7410c85625fb084d90abf.jpg?v=1790758872&width=900",
+            "covers/radlands.webp",
         "7-wonders-duel":
             "https://cdn.shopify.com/s/files/1/0274/9631/products/pic2576399.jpg?v=1568833988&width=900",
         "feed-the-kraken":
@@ -1205,9 +1213,9 @@
         "avalon-the-riven-veil":
             "https://cdn.shopify.com/s/files/1/0274/9631/files/pic8505782.jpg?v=1744075755&width=900",
         "inis-3rd-edition":
-            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/KOLINI001477_1.jpg?v=1795261185&width=900",
+            "covers/inis-3rd-edition.webp",
         "the-fellowship-of-the-ring-trick-taking-game":
-            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/ODLO01-image0_2000.jpg?v=1726521839&width=900",
+            "covers/the-fellowship-of-the-ring-trick-taking-game.webp",
         "realm-of-reckoning":
             "https://cdn.shopify.com/s/files/1/0274/9631/files/pic8899476.png?v=1791359934&width=900",
         "cultured-swines":
@@ -1811,6 +1819,16 @@
             blurb: "Hike the trail, gather resources, visit Europe's national parks. A holiday in a box.",
         },
         {
+            name: "Pax Pamir: Second Edition",
+            color: "#C58BC9",
+            players: "1–5",
+            time: "45–120 min",
+            w: 46,
+            h: 204,
+            tags: ["long", "crowd", "solo"],
+            blurb: "Nineteenth-century power politics where loyalty is a short-term plan.",
+        },
+        {
             name: "Poetry for Neanderthals: NSFW Edition",
             color: "#B5654A",
             players: "2–8",
@@ -1935,16 +1953,6 @@
             h: 140,
             tags: ["quick"],
             blurb: "Two pirates, one ship, no talking about your cards.",
-        },
-        {
-            name: "Pax Pamir: Second Edition",
-            color: "#C58BC9",
-            players: "1–5",
-            time: "45–120 min",
-            w: 46,
-            h: 204,
-            tags: ["long", "crowd", "solo"],
-            blurb: "Nineteenth-century power politics where loyalty is a short-term plan.",
         },
         {
             name: "Lost Ruins of Arnak",
@@ -3175,12 +3183,52 @@
         shownPhoto = kept[0];
         if (!photos.length) return;
 
-        const big = document.createElement("img");
-        big.className = "photo";
-        big.referrerPolicy = "no-referrer";
-        big.addEventListener("load", function () {
-            big.classList.add("loaded");
-        });
+        // The photo on show stays put until the next one has loaded and faded
+        // in over it, so the cover underneath never peeks through.
+        function clearPhotos(which) {
+            cover.querySelectorAll("img.photo").forEach(function (img) {
+                if (which(img)) img.remove();
+            });
+        }
+        function bigPhoto(url) {
+            const img = document.createElement("img");
+            img.className = "photo";
+            img.referrerPolicy = "no-referrer";
+            applyFit(img, url, false);
+            // Zoomed photos need a bigger file to stay sharp.
+            const zoom = img.style.transform ? BORDERS[url][0] : 1;
+            img.src = sized(url, Math.round((roomy.matches ? 1400 : 900) * zoom));
+            return img;
+        }
+        function showBig(item) {
+            clearPhotos(function (img) {
+                return !img.classList.contains("loaded");
+            });
+            const img = bigPhoto(item.url);
+            img.alt = item.label;
+            img.addEventListener("load", function () {
+                if (!img.isConnected) return;
+                img.classList.add("loaded");
+                setTimeout(function tidy() {
+                    // Only once this one is fully solid.
+                    if (img.isConnected && getComputedStyle(img).opacity < 1)
+                        return setTimeout(tidy, 60);
+                    clearPhotos(function (other) {
+                        return (
+                            other.compareDocumentPosition(img) &
+                            Node.DOCUMENT_POSITION_FOLLOWING
+                        );
+                    });
+                }, 400);
+                // Have the photos on either side ready.
+                const at = items.indexOf(item);
+                [1, -1].forEach(function (by) {
+                    const near = items[(at + by + items.length) % items.length];
+                    if (near && near.url) bigPhoto(near.url);
+                });
+            });
+            cover.appendChild(img);
+        }
 
         const strip = document.createElement("div");
         strip.className = "thumbs";
@@ -3194,20 +3242,11 @@
             items.forEach(function (it) {
                 it.btn.setAttribute("aria-pressed", String(it === item));
             });
-            big.classList.remove("loaded");
-            if (item.url) {
-                big.alt = item.label;
-                applyFit(big, item.url, false);
-                // Zoomed photos need a bigger file to stay sharp.
-                const zoom = big.style.transform ? BORDERS[item.url][0] : 1;
-                big.src = sized(
-                    item.url,
-                    Math.round((roomy.matches ? 1400 : 900) * zoom),
-                );
-                cover.appendChild(big);
-            } else {
-                big.remove();
-            }
+            if (item.url) showBig(item);
+            else
+                clearPhotos(function () {
+                    return true;
+                });
             strip.scrollLeft =
                 item.btn.offsetLeft -
                 (strip.clientWidth - item.btn.offsetWidth) / 2;
@@ -3309,9 +3348,9 @@
         fitBtn.className = "edit-btn fit-btn";
         row.appendChild(fitBtn);
         function shown() {
-            return (
-                cover.querySelector("img.photo") || cover.querySelector("img")
-            );
+            // The newest photo; one it replaces may still be underneath.
+            const all = cover.querySelectorAll("img.photo");
+            return all[all.length - 1] || cover.querySelector("img");
         }
         function refresh() {
             const img = shown();
