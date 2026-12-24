@@ -147,8 +147,47 @@
         outline: 2px solid #f2b65c;
         outline-offset: 2px;
     }
+    .pickrow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 18px;
+        margin: 24px 0 0;
+    }
+    .pick {
+        font:
+            800 18px/1 "Baloo 2",
+            sans-serif;
+        color: #2b2040;
+        background: #f2b65c;
+        border: 0;
+        border-radius: 999px;
+        padding: 14px 24px 12px;
+        cursor: pointer;
+        box-shadow: 0 4px 0 #a9722a;
+        transition:
+            transform 0.12s ease,
+            box-shadow 0.12s ease,
+            opacity 0.18s ease;
+    }
+    .pick:hover {
+        background: #f8c677;
+    }
+    .pick:active,
+    .pick[aria-busy="true"] {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #a9722a;
+    }
+    .pick:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+    .pick:focus-visible {
+        outline: 2px solid var(--cream);
+        outline-offset: 3px;
+    }
     .count {
-        margin: 14px 0 0;
+        margin: 0;
         font-size: 13.5px;
         color: #8c7ba8;
     }
@@ -180,15 +219,19 @@
         cursor: pointer;
         transform-origin: bottom center;
         transition:
-            transform 0.22s ease,
-            opacity 0.22s ease,
-            filter 0.22s ease;
+            transform 0.3s ease,
+            opacity 0.3s ease,
+            filter 0.22s ease,
+            width 0.38s ease,
+            margin 0.38s ease,
+            visibility 0s;
         box-shadow:
             inset -7px 0 12px rgba(0, 0, 0, 0.34),
             inset 4px 0 0 rgba(255, 255, 255, 0.16),
             0 6px 14px rgba(0, 0, 0, 0.35);
     }
-    .spine span {
+    .spine span,
+    .ghost span {
         font-family: "Oswald", sans-serif;
         font-weight: 600;
         font-size: 13px;
@@ -214,9 +257,46 @@
     .spine.lean:focus-visible {
         transform: translateY(-14px) rotate(5deg);
     }
-    .spine.dim {
-        opacity: 0.18;
-        filter: grayscale(0.7);
+    /* Filtered out: lifts off the shelf while its neighbours close the gap.
+       The negative margin swallows the flex gap it would leave behind. */
+    .spine.away {
+        width: 0 !important;
+        min-width: 0;
+        margin-right: -4px;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(-70px);
+        visibility: hidden;
+        pointer-events: none;
+        transition-delay: 0s, 0s, 0s, 0.12s, 0.12s, 0.5s;
+    }
+    /* The highlight that runs along the shelf while picking. */
+    .spine.hot {
+        transform: translateY(-14px);
+        filter: brightness(1.25);
+    }
+    .spine.picked {
+        transform: translateY(-34px);
+        filter: brightness(1.15);
+    }
+    .spine.out {
+        clip-path: inset(50%); /* gone, but still able to hold focus */
+    }
+    /* Stand-in box that flies between the shelf and the expanded view. */
+    .ghost {
+        position: fixed;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        pointer-events: none;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .modal-backdrop.flying .modal {
+        opacity: 0;
+        transform: none;
+        transition: none;
     }
 
     .plank {
@@ -702,7 +782,10 @@
                 </button>
             </div>
         </div>
-        <p class="count" id="count"></p>
+        <div class="pickrow">
+            <button class="pick" id="pick" type="button">Pick for us</button>
+            <p class="count" id="count" role="status"></p>
+        </div>
     </header>
 
     <div class="shelf-scroll">
@@ -710,7 +793,7 @@
             <div class="boxes" id="boxes"></div>
             <div class="plank"></div>
             <div class="plank-shadow"></div>
-            <p class="shelf-note">Tap a box to open it</p>
+            <p class="shelf-note" id="shelf-note">Tap a box to open it</p>
         </div>
     </div>
 
@@ -1466,6 +1549,112 @@
     const modalClose = backdrop.querySelector(".modal-close");
     let lastFocus = null;
 
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let openSpine = null; // the spine whose box is currently off the shelf
+    let flight = null;
+
+    /* Where a spine sits, ignoring the extra bounds its tilt adds. */
+    function spineFrame(spine) {
+        const r = spine.getBoundingClientRect();
+        const w = spine.offsetWidth;
+        const h = spine.offsetHeight;
+        return {
+            left: r.left + (r.width - w) / 2 + "px",
+            top: r.top + (r.height - h) / 2 + "px",
+            width: w + "px",
+            height: h + "px",
+            borderRadius: "3px",
+            backgroundColor: spine.style.backgroundColor,
+            transform: spine.classList.contains("lean")
+                ? "rotate(7deg)"
+                : "none",
+        };
+    }
+    function boxFrame(el) {
+        const r = el.getBoundingClientRect();
+        return {
+            left: r.left + "px",
+            top: r.top + "px",
+            width: r.width + "px",
+            height: r.height + "px",
+            borderRadius: "16px",
+            backgroundColor: "#2f2245",
+            transform: "none",
+        };
+    }
+    function endFlight() {
+        if (!flight) return;
+        const f = flight;
+        flight = null;
+        f.anims.forEach(function (a) {
+            a.cancel();
+        });
+        f.ghost.remove();
+        backdrop.classList.remove("flying");
+        if (f.landing) f.spine.classList.remove("out");
+    }
+    function fly(spine, frames, labelFades, duration, landing) {
+        const ghost = document.createElement("div");
+        ghost.className = "ghost";
+        ghost.innerHTML = spine.innerHTML;
+        document.body.appendChild(ghost);
+        const timing = { duration: duration, fill: "both" };
+        const box = ghost.animate(frames, timing);
+        const label = ghost.firstChild.animate(labelFades, timing);
+        const f = {
+            spine: spine,
+            ghost: ghost,
+            anims: [box, label],
+            landing: landing,
+        };
+        flight = f;
+        box.onfinish = function () {
+            if (flight !== f) return;
+            endFlight();
+            if (!landing)
+                modalBody.animate([{ opacity: 0 }, { opacity: 1 }], 220);
+        };
+    }
+
+    /* The box lifts off the shelf, then grows into the expanded view. */
+    function takeOff(spine, start) {
+        const lifted = Object.assign({}, start, {
+            top: parseFloat(start.top) - 40 + "px",
+            transform: "none",
+            offset: 0.28,
+            easing: "cubic-bezier(0.3, 0, 0.15, 1)",
+        });
+        fly(
+            spine,
+            [
+                Object.assign({ easing: "ease-out" }, start),
+                lifted,
+                boxFrame(modal),
+            ],
+            [
+                { opacity: 1 },
+                { opacity: 1, offset: 0.3 },
+                { opacity: 0, offset: 0.55 },
+                { opacity: 0 },
+            ],
+            620,
+            false,
+        );
+    }
+    /* ...and shrinks back into its slot on close. */
+    function land(spine, from) {
+        fly(
+            spine,
+            [
+                Object.assign({ easing: "cubic-bezier(0.4, 0, 0.2, 1)" }, from),
+                spineFrame(spine),
+            ],
+            [{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }],
+            380,
+            true,
+        );
+    }
+
     let stepPhoto = null;
 
     function sized(url, width) {
@@ -1568,7 +1757,10 @@
         show(items[0]);
     }
 
-    function openModal(g, card) {
+    function openModal(g, card, spine) {
+        stopPicking();
+        endFlight();
+        const start = spine && !calm.matches ? spineFrame(spine) : null;
         const gslug = slugify(g.name);
         const bgg = BGG[gslug] || "";
         const desc = LONG[gslug] || g.blurb;
@@ -1609,12 +1801,26 @@
         modal.scrollTop = 0;
         lastFocus = document.activeElement;
         modalClose.focus();
+        if (start) {
+            openSpine = spine;
+            spine.classList.add("out");
+            backdrop.classList.add("flying");
+            takeOff(spine, start);
+        }
     }
 
     function closeModal() {
+        const spine = openSpine;
+        openSpine = null;
+        // Closing mid-flight turns the box around from wherever it is.
+        const from = spine && boxFrame(flight ? flight.ghost : modal);
+        endFlight();
+        if (spine) backdrop.classList.add("flying");
         backdrop.classList.remove("open");
         document.body.classList.remove("modal-open");
-        if (lastFocus && lastFocus.focus) lastFocus.focus();
+        if (lastFocus && lastFocus.focus)
+            lastFocus.focus({ preventScroll: true });
+        if (spine) land(spine, from);
     }
 
     modalClose.addEventListener("click", closeModal);
@@ -1622,8 +1828,10 @@
         if (e.target === backdrop) closeModal();
     });
     document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && backdrop.classList.contains("open"))
-            closeModal();
+        if (e.key === "Escape") {
+            if (backdrop.classList.contains("open")) closeModal();
+            else stopPicking();
+        }
         if (stepPhoto && backdrop.classList.contains("open")) {
             if (e.key === "ArrowLeft") stepPhoto(-1);
             if (e.key === "ArrowRight") stepPhoto(1);
@@ -1642,7 +1850,7 @@
         b.setAttribute("aria-label", g.name);
         b.innerHTML = "<span>" + g.name + "</span>";
         b.addEventListener("click", function () {
-            openModal(g, c);
+            openModal(g, c, b);
         });
         boxes.appendChild(b);
 
@@ -1713,6 +1921,72 @@
         c.querySelector(".cover").appendChild(img);
     });
 
+    /* "Pick for us": a highlight runs along whatever is left on the shelf,
+       slows down, and the box it stops on slides out and opens. */
+    const pick = document.getElementById("pick");
+    const shelfNote = document.getElementById("shelf-note");
+    const SHELF_NOTE = shelfNote.textContent;
+    const shelfScroll = document.querySelector(".shelf-scroll");
+    let pickTimer = null;
+    let lastPick = null;
+
+    function stopPicking() {
+        clearTimeout(pickTimer);
+        pickTimer = null;
+        pick.removeAttribute("aria-busy");
+        boxes.querySelectorAll(".hot, .picked").forEach(function (el) {
+            el.classList.remove("hot", "picked");
+        });
+    }
+
+    pick.addEventListener("click", function () {
+        if (pickTimer) return;
+        const spines = Array.from(boxes.querySelectorAll(".spine:not(.away)"));
+        if (!spines.length) return;
+        // Don't land on the same game twice running if there's a choice.
+        const options = spines.filter(function (el) {
+            return spines.length === 1 || el !== lastPick;
+        });
+        const winner = options[Math.floor(Math.random() * options.length)];
+        lastPick = winner;
+        if (calm.matches) {
+            winner.click();
+            return;
+        }
+
+        pick.setAttribute("aria-busy", "true");
+        boxes.scrollIntoView({ block: "center", behavior: "smooth" });
+        const steps = spines.length === 1 ? 0 : 20;
+        const end = spines.indexOf(winner);
+        let left = steps;
+
+        function hop() {
+            const at = (((end - left) % spines.length) + spines.length) %
+                spines.length;
+            const el = spines[at];
+            spines.forEach(function (sp) {
+                sp.classList.toggle("hot", sp === el);
+            });
+            shelfScroll.scrollLeft =
+                el.getBoundingClientRect().left -
+                shelfScroll.getBoundingClientRect().left +
+                shelfScroll.scrollLeft -
+                shelfScroll.clientWidth / 2;
+            if (left === 0) {
+                el.classList.remove("hot");
+                el.classList.add("picked");
+                pickTimer = setTimeout(function () {
+                    winner.click();
+                }, 550);
+                return;
+            }
+            const done = 1 - left / steps;
+            left--;
+            pickTimer = setTimeout(hop, 45 + 190 * done * done * done);
+        }
+        hop();
+    });
+
     /* One selection per group; results match ALL active groups (AND). */
     const active = {
         length: "all",
@@ -1735,9 +2009,20 @@
             const match = wanted.every(function (f) {
                 return tags.indexOf(f) > -1;
             });
-            el.classList.toggle("dim", !match);
-            if (match && el.classList.contains("card")) n++;
+            const isCard = el.classList.contains("card");
+            el.classList.toggle(isCard ? "dim" : "away", !match);
+            if (match && isCard) n++;
         });
+        pick.disabled = n === 0;
+        shelfNote.textContent =
+            n === 0 ? "The shelf is empty. Try fewer filters" : SHELF_NOTE;
+        // The shelf is wider than a phone; keep what's left of it in view.
+        if (wanted.length) {
+            shelfScroll.scrollTo({
+                left: (shelfScroll.scrollWidth - shelfScroll.clientWidth) / 2,
+                behavior: calm.matches ? "auto" : "smooth",
+            });
+        }
         count.textContent =
             wanted.length === 0
                 ? "Showing all " + GAMES.length + " games"
@@ -1755,6 +2040,7 @@
                     c.setAttribute("aria-pressed", String(c === chip));
                 });
             active[group] = chip.dataset.filter;
+            stopPicking();
             apply();
         });
     });
