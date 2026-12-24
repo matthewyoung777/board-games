@@ -408,15 +408,23 @@
     .modal {
         position: relative;
         width: min(460px, 100%);
-        max-height: calc(100vh - 48px);
-        overflow-y: auto;
+        /* Of the backdrop, not 100vh: that ignores a phone's address bar. */
+        max-height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
         background: var(--ink-2);
         border: 1px solid #5b4780;
         border-radius: 16px;
-        padding: 22px 24px 26px;
         box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
         transform: translateY(14px) scale(0.97);
         transition: transform 0.28s ease;
+    }
+    /* Only the contents scroll, so the close button always stays put. */
+    .modal-body {
+        padding: 22px 24px 26px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
     }
     .modal-backdrop.open .modal {
         transform: none;
@@ -1798,7 +1806,6 @@
         backdrop.classList.add("open");
         document.body.classList.add("modal-open");
         modalBody.scrollTop = 0;
-        modal.scrollTop = 0;
         lastFocus = document.activeElement;
         modalClose.focus();
         if (start) {
