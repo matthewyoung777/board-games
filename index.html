@@ -351,6 +351,76 @@
     .modal .cover .fname {
         font-size: 13px;
     }
+    .modal .cover:has(+ .thumbs) {
+        margin-bottom: 10px;
+    }
+    .cover img.photo {
+        object-fit: contain;
+        background: #fff;
+    }
+    .photo-nav {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        width: 36px;
+        height: 36px;
+        margin-top: -18px;
+        padding: 0 0 3px;
+        border: 1.5px solid rgba(246, 239, 228, 0.35);
+        border-radius: 999px;
+        background: rgba(20, 12, 32, 0.72);
+        color: var(--cream);
+        font-size: 24px;
+        line-height: 1;
+        cursor: pointer;
+    }
+    .photo-nav.prev {
+        left: 10px;
+    }
+    .photo-nav.next {
+        right: 10px;
+    }
+    .photo-nav:hover {
+        background: rgba(0, 0, 0, 0.9);
+    }
+    .thumbs {
+        position: relative;
+        display: flex;
+        gap: 8px;
+        margin: 0 0 18px;
+        padding: 3px;
+        overflow-x: auto;
+    }
+    .thumb {
+        flex: 0 0 58px;
+        height: 58px;
+        padding: 0;
+        border: 0;
+        border-radius: 7px;
+        overflow: hidden;
+        background: var(--c);
+        opacity: 0.6;
+        cursor: pointer;
+    }
+    .thumb img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .thumb:hover {
+        opacity: 1;
+    }
+    .thumb[aria-pressed="true"] {
+        opacity: 1;
+        box-shadow: 0 0 0 2px #f2b65c;
+    }
+    .thumb:focus-visible,
+    .photo-nav:focus-visible {
+        outline: 2px solid var(--cream);
+        outline-offset: 1px;
+    }
+
     .modal h2 {
         font-family: "Baloo 2", sans-serif;
         font-weight: 800;
@@ -708,6 +778,184 @@
             "https://cdn.shopify.com/s/files/1/0274/9631/files/raw_adab427b-09cf-483b-8dbb-906cd28eb6ab.png?v=1785379657&width=900",
         "poetry-for-neanderthals-nsfw-edition":
             "https://cdn.shopify.com/s/files/1/0345/9180/1483/products/PFN-NSFW_Box_Front.png?v=1678407354&width=900",
+    };
+
+    /* Extra photos for the expanded view, keyed by slug. The cover above is
+       always shown first. These are shop image links that accept a width. */
+    const PHOTOS = {
+        anomia: [
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/anomia-card-game-ventura-games.jpg?v=1788369254",
+            "https://cdn.shopify.com/s/files/1/0563/2897/8616/products/AnomiaLifestyle1001x1001.jpg?v=1626814174",
+            "https://cdn.shopify.com/s/files/1/0563/2897/8616/products/2.jpg?v=1626814174",
+        ],
+        avalon: [
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/the-resistance-avalon-indie-boards-and-cards-2.jpg?v=1788368274",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/the-resistance-avalon-indie-boards-and-cards-3.jpg?v=1788368276",
+        ],
+        calico: [
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/calico-aeg-3.jpg?v=1788485145",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/calico-aeg-2.jpg?v=1788485143",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/calico-aeg.webp?v=1788485141",
+        ],
+        cascadia: [
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/cascadia-aeg-2.png?v=1788481729",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/cascadia-aeg-8.png?v=1788481742",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/cascadia-aeg-14.png?v=1788481757",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/cascadia-aeg-16.png?v=1788481761",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/cascadia-aeg-12.png?v=1788481751",
+        ],
+        "castles-of-burgundy": [
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/6edb962926804a7d810fcb736a0707ad.jpg?v=1786424432",
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/538f6c879a7848acbd776bca1fe0b9a2.jpg?v=1786424432",
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/5f7c2fc4539544af81f4823d72655978.jpg?v=1786424432",
+        ],
+        catan: [
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/807152-Product-1-I-638779484421117663.jpg?v=1742351707",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/CN3081-image2_2000.jpg?v=1741636846",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/CN3081-image4_2000.jpg?v=1741636846",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/CN3081-image3_2000.jpg?v=1741636846",
+        ],
+        codenames: [
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/CGE00125_2.jpg?v=1795095200",
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/CGE00125_4.jpg?v=1795095202",
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/CGE00125_5.jpg?v=1795095204",
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/CGE00125_6.jpg?v=1795095205",
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/CGE00125_3.jpg?v=1795095201",
+        ],
+        coup: [
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/coup-board-games-7.jpg?v=1788540900",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/coup-board-games-9.jpg?v=1788540904",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/coup-board-games-10.jpg?v=1788540906",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/coup-board-games-13.jpg?v=1788540912",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/coup-board-games-14.jpg?v=1788540913",
+        ],
+        "deep-regrets": [
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/519920.jpg?v=1796694658",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/519921.jpg?v=1796694658",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/519922.jpg?v=1796694658",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/519923.jpg?v=1796694658",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/519925.jpg?v=1796694658",
+        ],
+        "dice-throne": [
+            "https://cdn.shopify.com/s/files/1/0274/9631/products/pic3962955.jpg?v=1597369632",
+            "https://cdn.shopify.com/s/files/1/0274/9631/products/mbodt101_web_back.jpg?v=1597369632",
+        ],
+        dnup: [
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/482184.jpg?v=1798019255",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/482185.jpg?v=1798019255",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/482186.jpg?v=1798019255",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/482187.jpg?v=1798019255",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/482191.jpg?v=1798019255",
+        ],
+        "dune-imperium": [
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/DWD01000-image1_2000.jpg?v=1778768396",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/DWD01000-image2_2000.jpg?v=1778768396",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/DWD01000-image3_2000.jpg?v=1778768396",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/DWD01000-image4_2000.jpg?v=1778768396",
+        ],
+        "eldritch-horror": [
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/FFGEH01_2.jpg?v=1795112134",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/EH01-image4_2000.jpg?v=1690842440",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/EH01-image3_2000.jpg?v=1690842440",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/EH01-image5_2000.jpg?v=1690842440",
+        ],
+        everdell: [
+            "https://cdn.shopify.com/s/files/1/0559/8245/6947/products/STG2654EN-EverdellStandardEdition2ndEdition_3.png?v=1773236977",
+            "https://cdn.shopify.com/s/files/1/0559/8245/6947/products/STG2654EN-EverdellStandardEdition2ndEdition_7.png?v=1773236977",
+            "https://cdn.shopify.com/s/files/1/0559/8245/6947/files/TCG_260615_ProductShoot_Game01_Small-3.webp?v=1781897577",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/everdell-starling-games-5.jpg?v=1788558246",
+            "https://cdn.shopify.com/s/files/1/0559/8245/6947/files/Everdell-Standard-3rdEd-_03.jpg?v=1773236977",
+        ],
+        "exploding-kittens": [
+            "https://cdn.shopify.com/s/files/1/0345/9180/1483/files/EKOEGameDescription.png?v=1741033739",
+            "https://cdn.shopify.com/s/files/1/0345/9180/1483/files/EKOELifestyle2.png?v=1741033177",
+            "https://cdn.shopify.com/s/files/1/0345/9180/1483/files/EKOEContents.png?v=1741033161",
+            "https://cdn.shopify.com/s/files/1/0345/9180/1483/files/EKOEBackUpdate1400x1400_e3db9871-58cc-49bb-bb94-c6ca61659bf2.png?v=1741033179",
+        ],
+        "fate-of-the-fellowship": [
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/ZMGPSM0101_3_dd226d0a-245a-4af3-bc94-7264bb979788.jpg?v=1797530963",
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/ZMGPSM0101_4_3279099e-91a0-479b-91d8-ff8cfbc2d876.jpg?v=1797530964",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/the-lord-of-the-rings-fate-of-the-fellowship-a-pandemic-system-game-z-man-games-3.jpg?v=1788668796",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/the-lord-of-the-rings-fate-of-the-fellowship-a-pandemic-system-game-z-man-games-5.jpg?v=1788668799",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/the-lord-of-the-rings-fate-of-the-fellowship-a-pandemic-system-game-z-man-games-6.jpg?v=1788668801",
+        ],
+        flamecraft: [
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/6a4f815fa24d4620a616d4deec36cd92.jpg?v=1776072193",
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/bada9254d777412891673c66eba76716.jpg?v=1776072193",
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/1574d5b6ddac4b20ab59e0a50c535651.jpg?v=1776072193",
+        ],
+        "love-letter": [
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/2fed21b16e0d433e8f5fb2e3f8c73f3b.jpg?v=1786003221",
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/82cd073537a645c9b904f695cdc9b8d6_cc85f16b-ad50-4592-8be8-df8c0a0c1dbb.jpg?v=1786003221",
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/83e2dca084bf47d1a878d5d5bd1b586a.jpg?v=1786003221",
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/ZMGLLS0101_4.jpg?v=1797531605",
+        ],
+        monikers: [
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MON00REV-image2_2000.jpg?v=1786026535",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MON00REV-image3_2000.jpg?v=1786026535",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MON00REV-image4_2000.jpg?v=1786026535",
+        ],
+        "one-night-werewolf": [
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/BEZONUWA_4.jpg?v=1795089602",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/one-night-ultimate-werewolf-bezier-games-3.jpg?v=1788383812",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/one-night-ultimate-werewolf-bezier-games-4.jpg?v=1788383814",
+            "https://cdn.shopify.com/s/files/1/0740/4855/files/Amazon_6.png?v=1786640711",
+        ],
+        "parks-europe": [
+            "https://cdn.shopify.com/s/files/1/1898/8501/files/ParkeEU_T_Retail_Overview_sq.jpg?v=1794353831",
+            "https://cdn.shopify.com/s/files/1/1898/8501/files/ParkeEU_T_Retail_TrailDetail01_sq.jpg?v=1794343376",
+            "https://cdn.shopify.com/s/files/1/1898/8501/files/ParkeEU_T_Retail_PlayerMat01_sq.jpg?v=1794353830",
+            "https://cdn.shopify.com/s/files/1/1898/8501/files/ParkeEU_ParkCards_Snow_sq.jpg?v=1794343267",
+            "https://cdn.shopify.com/s/files/1/1898/8501/files/ParkeEU_T_Retail_TrailDetail03_End_sq.jpg?v=1794353832",
+        ],
+        "poetry-for-neanderthals-nsfw-edition": [
+            "https://cdn.shopify.com/s/files/1/0345/9180/1483/products/PFN-NSFW_BoxComponents1.png?v=1680291125",
+            "https://cdn.shopify.com/s/files/1/0345/9180/1483/products/PFN-NSFW_Box_Quarter.png?v=1678407354",
+            "https://cdn.shopify.com/s/files/1/0345/9180/1483/products/PFN-NSFW_Box_Back.png?v=1680291125",
+        ],
+        quacks: [
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/QUAKSREV-image1_2000.jpg?v=1751548082",
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/8f33fb62d66844f5ae4d31cd7e1828a4_d1bb566a-d96d-42e5-ac65-7399f5600900.jpg?v=1780460120",
+        ],
+        "ransom-notes": [
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/ransom-notes-the-ridiculous-word-magnet-game-very-special-games-3.jpg?v=1788647301",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/ransom-notes-the-ridiculous-word-magnet-game-very-special-games-4.jpg?v=1788647302",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/ransom-notes-the-ridiculous-word-magnet-game-very-special-games-2.jpg?v=1788647299",
+        ],
+        "red-rising": [
+            "https://cdn.shopify.com/s/files/1/0900/3540/files/RedRisingComponents2.jpg?v=1789555276",
+            "https://cdn.shopify.com/s/files/1/0900/3540/files/RedRisingCards1.jpg?v=1789555275",
+            "https://cdn.shopify.com/s/files/1/0900/3540/files/RedRisingGamePlay6.jpg?v=1789555275",
+            "https://cdn.shopify.com/s/files/1/0900/3540/files/RedRisingBoxonCards1.jpg?v=1789555275",
+        ],
+        scythe: [
+            "https://cdn.shopify.com/s/files/1/0900/3540/products/A05I9963_Credit-TimChuon.jpg?v=1637679812",
+            "https://cdn.shopify.com/s/files/1/0900/3540/products/A05I0057_Credit-TimChuon.jpg?v=1637679812",
+            "https://cdn.shopify.com/s/files/1/0900/3540/products/A05I0003_Credit-TimChuon.jpg?v=1637679828",
+            "https://cdn.shopify.com/s/files/1/0900/3540/products/A05I0064_Credit-TimChuon.jpg?v=1637679828",
+            "https://cdn.shopify.com/s/files/1/0900/3540/products/IMG_5264_0513258f-1c3f-4030-864a-8a3bec498230.JPG?v=1551977466",
+        ],
+        splendor: [
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/ASMSCSPL01US24A_3_451d67dd-ee30-4f73-a847-8c56da587ff3.jpg?v=1795082390",
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/ASMSCSPL01US24A_2_bffe1d13-c203-400d-a0e2-d2d241757b05.jpg?v=1795082389",
+        ],
+        "the-chameleon": [
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/the-chameleon-big-potato-games-3.jpg?v=1788329671",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/the-chameleon-big-potato-games-2.jpg?v=1788329670",
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/products/529282-Product-1-I-637635775102199220.jpg?v=1627970709",
+        ],
+        wavelength: [
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/wavelength-asmodee.webp?v=1788557762",
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/WAV01_5.jpg?v=1797518441",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/WAV01-image3_2000.jpg?v=1690494740",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/WAV01-image2_2000.jpg?v=1690494740",
+        ],
+        wingspan: [
+            "https://cdn.shopify.com/s/files/1/0900/3540/products/G59A9286.jpg?v=1681493502",
+            "https://cdn.shopify.com/s/files/1/0900/3540/products/G59A9284.jpg?v=1681493502",
+            "https://cdn.shopify.com/s/files/1/0900/3540/products/G59A9226.jpg?v=1681493502",
+            "https://cdn.shopify.com/s/files/1/0900/3540/products/IMG_0216.JPG?v=1681493502",
+        ],
     };
 
     const GAMES = [
@@ -1218,6 +1466,108 @@
     const modalClose = backdrop.querySelector(".modal-close");
     let lastFocus = null;
 
+    let stepPhoto = null;
+
+    function sized(url, width) {
+        return url + (url.indexOf("?") > -1 ? "&" : "?") + "width=" + width;
+    }
+
+    /* Thumbnails and arrows that swap the big picture in the modal. */
+    function addGallery(g, gslug, cover) {
+        stepPhoto = null;
+        const photos = PHOTOS[gslug] || [];
+        if (!photos.length) return;
+
+        const big = document.createElement("img");
+        big.className = "photo";
+        big.referrerPolicy = "no-referrer";
+        big.addEventListener("load", function () {
+            big.classList.add("loaded");
+        });
+
+        const strip = document.createElement("div");
+        strip.className = "thumbs";
+        let items = [];
+        let current = null;
+
+        function show(item) {
+            current = item;
+            items.forEach(function (it) {
+                it.btn.setAttribute("aria-pressed", String(it === item));
+            });
+            big.classList.remove("loaded");
+            if (item.url) {
+                big.alt = item.label;
+                big.src = sized(item.url, 900);
+                cover.appendChild(big);
+            } else {
+                big.remove();
+            }
+            strip.scrollLeft =
+                item.btn.offsetLeft -
+                (strip.clientWidth - item.btn.offsetWidth) / 2;
+        }
+
+        function addThumb(url, label, content) {
+            const btn = document.createElement("button");
+            const item = { url: url, label: label, btn: btn };
+            btn.className = "thumb";
+            btn.setAttribute("aria-label", label);
+            btn.appendChild(content);
+            btn.addEventListener("click", function () {
+                show(item);
+            });
+            strip.appendChild(btn);
+            items.push(item);
+            return item;
+        }
+
+        const first = cover.querySelector("img");
+        const coverThumb = first
+            ? first.cloneNode(true)
+            : document.createElement("span");
+        coverThumb.removeAttribute("style");
+        coverThumb.addEventListener("error", function () {
+            coverThumb.remove();
+        });
+        addThumb("", g.name + " cover", coverThumb);
+        photos.forEach(function (url, i) {
+            const img = document.createElement("img");
+            img.alt = "";
+            img.referrerPolicy = "no-referrer";
+            const item = addThumb(url, g.name + " photo " + (i + 1), img);
+            // A dead link just drops out of the gallery.
+            img.addEventListener("error", function () {
+                items = items.filter(function (it) {
+                    return it !== item;
+                });
+                item.btn.remove();
+                if (current === item) show(items[0]);
+            });
+            img.src = sized(url, 160);
+        });
+
+        stepPhoto = function (by) {
+            const at = items.indexOf(current);
+            show(items[(at + by + items.length) % items.length]);
+        };
+        [
+            [-1, "prev", "Previous photo", "‹"],
+            [1, "next", "Next photo", "›"],
+        ].forEach(function (a) {
+            const btn = document.createElement("button");
+            btn.className = "photo-nav " + a[1];
+            btn.setAttribute("aria-label", a[2]);
+            btn.textContent = a[3];
+            btn.addEventListener("click", function () {
+                stepPhoto(a[0]);
+            });
+            cover.appendChild(btn);
+        });
+        cover.after(strip);
+        show(items[0]);
+    }
+
     function openModal(g, card) {
         const gslug = slugify(g.name);
         const bgg = BGG[gslug] || "";
@@ -1252,6 +1602,7 @@
         // Reuse the card's cover so an already-loaded image carries over.
         const cover = card.querySelector(".cover").cloneNode(true);
         modalBody.insertBefore(cover, modalBody.firstChild);
+        addGallery(g, gslug, cover);
         backdrop.classList.add("open");
         document.body.classList.add("modal-open");
         modalBody.scrollTop = 0;
@@ -1273,6 +1624,10 @@
     document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && backdrop.classList.contains("open"))
             closeModal();
+        if (stepPhoto && backdrop.classList.contains("open")) {
+            if (e.key === "ArrowLeft") stepPhoto(-1);
+            if (e.key === "ArrowRight") stepPhoto(1);
+        }
     });
 
     GAMES.forEach(function (g, i) {
