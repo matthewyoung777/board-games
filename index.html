@@ -669,6 +669,7 @@
         right: 0;
         bottom: 12px;
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
         gap: 8px;
         pointer-events: none;
@@ -711,6 +712,10 @@
         background: var(--ink-2);
         box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
         font-size: 14px;
+    }
+    select.edit-btn {
+        max-width: 100%;
+        font-size: 16px; /* smaller makes iPhones zoom in */
     }
     .edit-bar p {
         margin: 0 8px 0 0;
@@ -835,6 +840,14 @@
         object-fit: cover;
         opacity: 0;
         transition: opacity 0.35s ease;
+    }
+    .cover img.fill {
+        object-fit: cover;
+    }
+    .cover img.whole {
+        object-fit: contain;
+        background: #fff;
+        transform: none !important;
     }
     .cover img.loaded {
         opacity: 1;
@@ -1947,6 +1960,12 @@
        and comes after the ranked ones, alphabetically. */
     const WISH_RANK = [];
 
+    /* How pictures that aren't square sit in their square frame: "fill"
+       crops them to fit, "whole" shows everything with white around it.
+       "all" covers every picture ("" means covers fill and other photos show
+       whole) and "each" makes exceptions, keyed by picture link. */
+    const PHOTO_FIT = { all: "", each: {} };
+
     [GAMES, WISHLIST].forEach(function (list) {
         list.sort(function (a, b) {
             return a.name.localeCompare(b.name);
@@ -2345,6 +2364,7 @@
 
     let stepPhoto = null;
     let shownPhoto = null; // link of the photo on show in the modal
+    let onPhotoShown = null; // keeps the editing buttons in step with it
     const roomy = matchMedia("(min-width: 641px) and (min-height: 600px)");
 
     function sized(url, width) {
@@ -2381,12 +2401,14 @@
         function show(item) {
             current = item;
             shownPhoto = item.url || kept[0];
+            if (onPhotoShown) setTimeout(onPhotoShown);
             items.forEach(function (it) {
                 it.btn.setAttribute("aria-pressed", String(it === item));
             });
             big.classList.remove("loaded");
             if (item.url) {
                 big.alt = item.label;
+                applyFit(big, item.url, false);
                 big.src = sized(item.url, roomy.matches ? 1400 : 900);
                 cover.appendChild(big);
             } else {
@@ -2476,7 +2498,7 @@
             row.appendChild(btn);
         }
         if (shownPhoto)
-            button("Remove photo", function () {
+            button("Remove", function () {
                 removed.push(shownPhoto);
             });
         const gone = removedFrom(gslug);
@@ -2485,11 +2507,46 @@
                 removed.splice(removed.indexOf(gone[gone.length - 1]), 1);
             });
         cover.appendChild(row);
+
+        // Crop or not: only offered when the picture isn't square.
+        const fitBtn = document.createElement("button");
+        fitBtn.className = "edit-btn fit-btn";
+        row.appendChild(fitBtn);
+        function shown() {
+            return (
+                cover.querySelector("img.photo") || cover.querySelector("img")
+            );
+        }
+        function refresh() {
+            const img = shown();
+            const w = img && img.complete ? img.naturalWidth : 0;
+            const h = w ? img.naturalHeight : 0;
+            fitBtn.hidden = !shownPhoto || !w || Math.abs(w / h - 1) < 0.02;
+            fitBtn.textContent =
+                img && img.classList.contains("fill")
+                    ? "Show whole"
+                    : "Fill square";
+        }
+        fitBtn.addEventListener("click", function () {
+            const img = shown();
+            const isCover = !img.classList.contains("photo");
+            const next = img.classList.contains("fill") ? "whole" : "fill";
+            if (next === usualFit(isCover)) delete fit.each[shownPhoto];
+            else fit.each[shownPhoto] = next;
+            applyFit(img, shownPhoto, isCover);
+            saveFit();
+            refresh();
+        });
+        // "load" doesn't bubble, so listen on the way down.
+        cover.addEventListener("load", refresh, true);
+        onPhotoShown = refresh;
+        refresh();
     }
 
     function fillPhotos(g, gslug, card) {
         const pics = modalBody.querySelector(".modal-pics");
         pics.textContent = "";
+        onPhotoShown = null;
         // Reuse the card's cover so an already-loaded image carries over.
         const cover = card.querySelector(".cover").cloneNode(true);
         // A copy of a picture that's still loading has to reveal itself.
@@ -2656,6 +2713,42 @@
     } catch (e) {}
     if (new URLSearchParams(location.search).has("edit"))
         store.set("editPhotos", "on");
+    function fitText(f) {
+        return JSON.stringify([f.all, Object.entries(f.each).sort()]);
+    }
+    let fit = { all: PHOTO_FIT.all, each: Object.assign({}, PHOTO_FIT.each) };
+    try {
+        const saved = JSON.parse(store.get("photoFit"));
+        // A newly published setting takes over from what's saved here.
+        if (saved && saved.base === fitText(PHOTO_FIT) && saved.fit.each)
+            fit = saved.fit;
+    } catch (e) {}
+    function usualFit(isCover) {
+        return fit.all || (isCover ? "fill" : "whole");
+    }
+    function applyFit(img, url, isCover) {
+        const now = fit.each[url] || usualFit(isCover);
+        img.classList.toggle("fill", now === "fill");
+        img.classList.toggle("whole", now === "whole");
+        return now;
+    }
+    function applyFitToCovers() {
+        document
+            .querySelectorAll(".card .cover img, .modal .cover > img")
+            .forEach(function (img) {
+                if (!img.classList.contains("photo"))
+                    applyFit(img, img.dataset.url, true);
+            });
+    }
+    function saveFit() {
+        store.set(
+            "photoFit",
+            JSON.stringify({ base: fitText(PHOTO_FIT), fit: fit }),
+        );
+        applyFitToCovers();
+        updateEditBar();
+    }
+
     let editing =
         store.get("editPhotos") === "on" ||
         new URLSearchParams(location.search).has("edit");
@@ -2752,6 +2845,8 @@
             if (n < sources.length) img.src = sources[n];
             else img.remove();
         });
+        img.dataset.url = url || "";
+        applyFit(img, img.dataset.url, true);
         if (g.zoom && url === original) img.style.transform = "scale(" + g.zoom + ")";
         img.src = sources[0];
         cover.appendChild(img);
@@ -2837,7 +2932,7 @@
         }
         const select = document.createElement("select");
         select.setAttribute("aria-label", "Rank for " + g.name);
-        select.add(new Option("Not ranked", "-1"));
+        select.add(new Option("No rank", "-1"));
         const places = ranking.length + (at < 0 ? 1 : 0);
         for (let i = 0; i < places; i++)
             select.add(new Option("Rank " + (i + 1), String(i)));
@@ -2892,10 +2987,20 @@
     editBar.className = "edit-bar";
     editBar.innerHTML =
         "<p role='status'></p>" +
+        "<select class='edit-btn' aria-label='How all photos fit'>" +
+        "<option value=''>Usual fit</option>" +
+        "<option value='fill'>Fill all</option>" +
+        "<option value='whole'>All whole</option>" +
+        "</select>" +
         "<button class='edit-btn'>Copy list</button>" +
         "<button class='edit-btn'>Done</button>";
     document.body.appendChild(editBar);
     const copyList = editBar.querySelectorAll("button")[0];
+    const fitAll = editBar.querySelector("select");
+    fitAll.addEventListener("change", function () {
+        fit = { all: fitAll.value, each: {} };
+        saveFit();
+    });
 
     function removedList() {
         const lines = [];
@@ -2917,18 +3022,47 @@
             return i + 1 + ". " + wishCards.get(slug).querySelector("h2").textContent;
         });
     }
+    function fitChanged() {
+        return fitText(fit) !== fitText(PHOTO_FIT);
+    }
+    function fitList() {
+        const lines = [
+            "All photos: " +
+                ({ fill: "fill square", whole: "show whole" }[fit.all] ||
+                    "usual fit"),
+        ];
+        GAMES.concat(WISHLIST).forEach(function (g) {
+            allPhotos(slugify(g.name)).forEach(function (url) {
+                if (fit.each[url])
+                    lines.push(
+                        g.name +
+                            " (" +
+                            (fit.each[url] === "fill"
+                                ? "fill square"
+                                : "show whole") +
+                            "): " +
+                            url,
+                    );
+            });
+        });
+        return lines;
+    }
     function updateEditBar() {
         const n = removedList().length;
         const news = [];
         if (n) news.push(n + (n === 1 ? " photo" : " photos") + " removed");
         if (rankChanged()) news.push("ranking changed");
+        if (fitChanged()) news.push("photo fit changed");
+        fitAll.value = fit.all;
         editBar.hidden = !editing;
         document.body.classList.toggle("editing", editing);
         copyList.hidden = !news.length;
         copyList.textContent = "Copy list";
-        editBar.querySelector("p").textContent =
+        const text =
             news.join(", ") ||
-            "Open a game to remove photos, or rank your wishlist";
+            "Open a game to edit photos, or rank your wishlist";
+        editBar.querySelector("p").textContent =
+            text.charAt(0).toUpperCase() + text.slice(1);
     }
     copyList.addEventListener("click", function () {
         const photos = removedList();
@@ -2942,6 +3076,10 @@
             parts.push(
                 "Rank my wishlist on the board games site:\n" +
                     (rankList().join("\n") || "(no ranking)"),
+            );
+        if (fitChanged())
+            parts.push(
+                "Photo fit on the board games site:\n" + fitList().join("\n"),
             );
         const text = parts.join("\n\n");
         function byHand() {
