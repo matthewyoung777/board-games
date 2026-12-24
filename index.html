@@ -395,6 +395,62 @@
         transform: translateY(-3px);
         border-color: #6b5492;
     }
+    .rank {
+        position: absolute;
+        z-index: 1;
+        top: 8px;
+        left: 8px;
+        min-width: 38px;
+        height: 38px;
+        padding: 0 9px;
+        border-radius: 999px;
+        background: rgba(20, 12, 32, 0.88);
+        color: var(--cream);
+        font:
+            800 20px/38px "Baloo 2",
+            sans-serif;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+    .rank.top {
+        background: #f2b65c;
+        color: #241a33;
+    }
+    .rank-edit {
+        display: flex;
+        gap: 6px;
+        margin-top: 14px;
+    }
+    .rank-edit select,
+    .rank-edit button {
+        height: 40px;
+        border: 1.5px solid #5b4780;
+        border-radius: 10px;
+        background: #241a33;
+        color: var(--cream);
+        font:
+            700 14px/1 "Karla",
+            sans-serif;
+        cursor: pointer;
+    }
+    .rank-edit select {
+        flex: 1;
+        min-width: 0;
+        padding: 0 8px;
+        font-size: 16px; /* smaller makes iPhones zoom in */
+    }
+    .rank-edit button {
+        width: 40px;
+        padding: 0;
+    }
+    .rank-edit button:disabled {
+        opacity: 0.35;
+        cursor: default;
+    }
+    .rank-edit :focus-visible {
+        outline: 2px solid #f2b65c;
+        outline-offset: 2px;
+    }
     .card:focus-visible {
         outline: 2px solid #f2b65c;
         outline-offset: 3px;
@@ -575,6 +631,35 @@
         font-size: 15px;
         margin: 0 0 16px;
     }
+    .kind {
+        margin: 0 0 12px;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 1.35;
+    }
+    .modal h3 {
+        margin: 0 0 10px;
+        font:
+            600 18px/1.2 "Baloo 2",
+            sans-serif;
+    }
+    .mechanics {
+        margin: 0 0 18px;
+        padding: 0 0 0 14px;
+        border-left: 3px solid var(--c);
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .mechanics dt {
+        font-weight: 700;
+    }
+    .mechanics dd {
+        margin: 0 0 10px;
+        color: var(--lilac);
+    }
+    .mechanics dd:last-child {
+        margin-bottom: 0;
+    }
     .modal-close {
         position: absolute;
         z-index: 2;
@@ -613,6 +698,7 @@
         right: 0;
         bottom: 12px;
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
         gap: 8px;
         pointer-events: none;
@@ -656,6 +742,10 @@
         box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
         font-size: 14px;
     }
+    select.edit-btn {
+        max-width: 100%;
+        font-size: 16px; /* smaller makes iPhones zoom in */
+    }
     .edit-bar p {
         margin: 0 8px 0 0;
     }
@@ -690,8 +780,22 @@
             gap: 44px;
             padding: 32px;
         }
+        /* Stays put while longer details scroll past it. */
         .modal-pics {
             min-width: 0;
+            align-self: start;
+            position: sticky;
+            top: 0;
+        }
+        .kind {
+            font-size: 18px;
+        }
+        .modal h3 {
+            font-size: 21px;
+        }
+        .mechanics {
+            font-size: 16px;
+            margin-bottom: 24px;
         }
         .modal .cover,
         .thumbs {
@@ -779,6 +883,14 @@
         object-fit: cover;
         opacity: 0;
         transition: opacity 0.35s ease;
+    }
+    .cover img.fill {
+        object-fit: cover;
+    }
+    .cover img.whole {
+        object-fit: contain;
+        background: #fff;
+        transform: none !important;
     }
     .cover img.loaded {
         opacity: 1;
@@ -1112,6 +1224,8 @@
             "https://cdn.shopify.com/s/files/1/0274/9631/files/pic9564394.jpg?v=1790164461&width=900",
         "endeavor-deep-sea":
             "https://cdn.shopify.com/s/files/1/0274/9631/files/pic6996584.jpg?v=1712896208&width=900",
+        "kingdom-come-deliverance":
+            "https://cdn.shopify.com/s/files/1/0274/9631/files/pic9666028.png?v=1783113275&width=900",
     };
 
     /* Extra photos for the expanded view, keyed by slug. The cover above is
@@ -1280,7 +1394,7 @@
         ],
         wavelength: [
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/wavelength-asmodee.webp?v=1788557762",
-            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/WAV01_5.jpg?v=1797518441",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/wavelength-asmodee-2.webp?v=1788557763",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/WAV01-image3_2000.jpg?v=1690494740",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/WAV01-image2_2000.jpg?v=1690494740",
         ],
@@ -1307,8 +1421,8 @@
         radlands: [
             "https://cdn.shopify.com/s/files/1/0274/9631/products/d26b8f890700--Radlands-Render-0-72eba1.jpg?v=1660015076",
             "https://cdn.shopify.com/s/files/1/0274/9631/products/d26b8f890700--Radlands-Render-3-3160eb.jpg?v=1660015089",
-            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/VR23924-2.jpg?v=1794530687",
-            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/VR23924-1.jpg?v=1794530687",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/radlands-cult-of-chrome-roxley-3.webp?v=1788683152",
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/33effa13ff91412b8ba48082f3ebdd0b.jpg?v=1790758838",
         ],
         "7-wonders-duel": [
             "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/ASM7DU-EN01_4_214b9bff-2b71-44f8-a37f-f428f3c104f3.jpg?v=1795080854",
@@ -1317,13 +1431,13 @@
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/SEV07-prodimages-image5_2000.jpg?v=1690494981",
         ],
         "feed-the-kraken": [
-            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/501811.jpg?v=1797293138",
+            "https://cdn.shopify.com/s/files/1/0274/9631/files/19395-feed-the-kraken-layout1_900x714_3ce57b95-949a-46ae-b322-69134c48c7e2.jpg?v=1744825333",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/501812.jpg?v=1797293138",
-            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/501813.jpg?v=1797293138",
+            "https://cdn.shopify.com/s/files/1/0274/9631/products/raw_c62798f8-bdbd-470d-bf5e-f06cd81cb7ac.jpg?v=1652867429",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/501814.jpg?v=1797293139",
         ],
         "avalon-the-riven-veil": [
-            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678578.jpg?v=1797823592",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678582.jpg?v=1797823591",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678579_221be0a1-0ef7-41bb-8e97-5b622e17a366.jpg?v=1797823591",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678581_c4cd5ba5-834e-47de-b13d-b36506b07986.jpg?v=1797823591",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678586_2e04dc4d-07c7-43a1-b407-eff413234ff2.jpg?v=1797823591",
@@ -1348,50 +1462,59 @@
             "https://i.nextmedia.com.au/Utils/ImageResizer.ashx?n=https%3a%2f%2fi.nextmedia.com.au%2fNews%2fcultured_swine6.jpg&q=80&w=1120&c=0&s=1",
         ],
         "pax-pamir-second-edition": [
-            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/e5ab1167a7b5468e8944fc11f7a1b1ec.jpg?v=1790758872",
+            "https://cdn.shopify.com/s/files/1/0220/5073/4144/files/PaxPamirSELifestyle-9.jpg?v=1742496587",
             "https://cdn.shopify.com/s/files/1/0220/5073/4144/products/1-PaxPamir-cards.png?v=1742496708",
             "https://cdn.shopify.com/s/files/1/0220/5073/4144/products/1-PaxPamir-Gameplay.png?v=1742496708",
             "https://cdn.shopify.com/s/files/1/0220/5073/4144/files/B07TDRZDFD.PT02.jpg?v=1742496708",
             "https://cdn.shopify.com/s/files/1/0220/5073/4144/files/PaxPamirSELifestyle-2.jpg?v=1742496781",
         ],
         "lost-ruins-of-arnak": [
-            "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/CGE00059.jpg?v=1691443451",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/42599/493204/Gamenerdzimage9999-4714__69541.1769625317.png?c=2",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/lost-ruins-of-arnak-czech-games-edition-2.jpg?v=1788498033",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/lost-ruins-of-arnak-czech-games-edition-3.jpg?v=1788498035",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/lost-ruins-of-arnak-czech-games-edition-4.jpg?v=1788498037",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/lost-ruins-of-arnak-czech-games-edition-6.jpg?v=1788498040",
         ],
         "pirates-of-maracaibo": [
-            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image0_2000.jpg?v=1778765963",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/204259/539228/CTGPOM01-6__19931.1781634120.png?c=2",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image2_2000.jpg?v=1778765963",
-            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image3_2000.jpg?v=1778765963",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/204259/539227/CTGPOM01-4__99290.1781634120.png?c=2",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image4_2000.jpg?v=1778765963",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image5_2000.jpg?v=1778765963",
         ],
         "greenwood": [
-            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/FEUFRE01_1.jpg?v=1796131941",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567038/Gamenerdzimages976__65455.1790198026.png?c=2",
             "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567042/Gamenerdzimages979__96354.1790198028.png?c=2",
             "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567043/Gamenerdzimages977__95330.1790198028.png?c=2",
             "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567041/Gamenerdzimages978__29199.1790198027.png?c=2",
             "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/370014/567039/Gamenerdzimages975__98749.1790198026.png?c=2",
         ],
         "endeavor-deep-sea": [
-            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/8d7a53b654fd493499839b880a60c0cd.jpg?v=1777266032",
-            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/d6dba2ce374d41079e862374979fbdaa.jpg?v=1777266032",
+            "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2025/02/img_5028-jpeg.jpg",
+            "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2025/02/img_5020-jpeg.jpg",
+            "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2025/02/img_5029-jpeg.jpg",
+            "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2025/02/img_5031-jpeg.jpg",
         ],
         "realm-of-reckoning": [
             "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-Box-Display.jpg?v=1782740922",
             "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-A.jpg?v=1782740922",
             "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-B.jpg?v=1782740922",
             "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-Zoom-A.jpg?v=1782740922",
-            "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-InPlay-C.jpg?v=1782740922",
+            "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-MetalCoins-InPlay-B.jpg?v=1782741334",
         ],
         sail: [
-            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image0_2000.jpg?v=1706713370",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/181247/396733/Copy_of_Website_Image_Template_-_2025-04-22T134923.548__51128.1745348268.png?c=2",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image4_2000.jpg?v=1706713370",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image3_2000.jpg?v=1706713370",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image2_2000.jpg?v=1706713370",
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image1_2000.jpg?v=1706713370",
+        ],
+        "kingdom-come-deliverance": [
+            "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-7.jpg",
+            "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-3.jpg",
+            "https://boardgamesorted.co.uk/images/reviews/kingdom-come-deliverance-board-1200.webp",
+            "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-5.jpg",
+            "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-10.jpg",
         ],
     };
 
@@ -1863,7 +1986,28 @@
             tags: ["long", "solo"],
             blurb: "Run a research institute, explore the deep, look after the fish.",
         },
+        {
+            name: "Kingdom Come: Deliverance",
+            color: "#7FB4DE",
+            players: "1–4",
+            time: "120–320 min",
+            w: 58,
+            h: 212,
+            tags: ["long", "solo"],
+            blurb: "Start as a nobody in 1403 Bohemia. Become a knight, or a really good thief.",
+        },
     ];
+
+    /* Wishlist ranking, most wanted first, as the slugs used in the lists
+       above (for example "feed-the-kraken"). Anything left out has no number
+       and comes after the ranked ones, alphabetically. */
+    const WISH_RANK = [];
+
+    /* How pictures that aren't square sit in their square frame: "fill"
+       crops them to fit, "whole" shows everything with white around it.
+       "all" covers every picture ("" means covers fill and other photos show
+       whole) and "each" makes exceptions, keyed by picture link. */
+    const PHOTO_FIT = { all: "", each: {} };
 
     [GAMES, WISHLIST].forEach(function (list) {
         list.sort(function (a, b) {
@@ -1920,6 +2064,7 @@
         "pirates-of-maracaibo": "medium",
         "greenwood": "heavy",
         "endeavor-deep-sea": "medium",
+        "kingdom-come-deliverance": "heavy",
     };
     const MODE = {
         "eldritch-horror": "coop",
@@ -2016,6 +2161,8 @@
             "https://boardgamegeek.com/boardgame/469383/greenwood",
         "endeavor-deep-sea":
             "https://boardgamegeek.com/boardgame/367966/endeavor-deep-sea",
+        "kingdom-come-deliverance":
+            "https://boardgamegeek.com/boardgame/473897/kingdom-come-deliverance-the-board-game",
     };
 
     /* Longer descriptions shown in the expanded view, keyed by slug. */
@@ -2102,6 +2249,396 @@
             "Greenwood is sold as a sanctuary for magical animals and a lovely place for a holiday. It isn't. You're a primal spirit leading companions into the forest to rescue mystical creatures from the druids who run the place. Each turn you use your own companions' abilities, borrow someone else's, or send a companion into the woods. It runs over three nights, and the highest score wins.",
         "endeavor-deep-sea":
             "You run an independent ocean research institute: hire specialists, explore new depths, go on dives, publish papers and launch conservation projects. You start with just a few actions and steadily unlock more, so the last rounds feel huge next to the first. There's a full co-op mode as well as the competitive one, and it won the 2025 Kennerspiel des Jahres.",
+        "kingdom-come-deliverance":
+            "The board game version of the medieval video game, set in Bohemia in 1403. You start as a commoner with not much more than a simple dagger, then spend five in-game days training, making friends, fighting, or stealing everything that isn't nailed down. It mixes deckbuilding with a big open map, and nobody attacks anyone else: you each chase your own story and the most points wins. It's long, roughly 90 minutes per player, so save it for a whole day.",
+        "fate-of-the-fellowship":
+            "The big co-op journey through Middle-earth, built on the same bones as Pandemic. Each of you plays two characters, moving them around the map to protect Frodo, hold off the shadow's armies and stay clear of the Nazgûl. Destroying the Ring is always the job, but every game adds a few other objectives from a big stack, so no two trips go the same way. Heavier than Pandemic, and it gets tense.",
+    };
+
+    /* What kind of game it is and its main mechanics, shown in the expanded
+       view, keyed by slug. */
+    const KIND = {
+        "7-wonders-duel": {
+            type: "Two-player card drafting and civilization building",
+            how: [
+                ["Open drafting", "Take a card from a shared layout of overlapping cards. Taking one can uncover another for your opponent."],
+                ["Building discounts", "Resources and symbols you already own make later cards cheaper or free."],
+                ["Three ways to win", "Most points, an army at the other capital, or six different science symbols."],
+            ],
+        },
+        "anomia": {
+            type: "Fast word and reaction party game",
+            how: [
+                ["Pattern spotting", "Flip a card and watch for a symbol that matches somebody else's."],
+                ["Quick-fire answers", "When two match, both players race to name an example of the other's category."],
+                ["Chain reactions", "Losing a card can reveal an old one underneath and set off another face-off."],
+            ],
+        },
+        "avalon": {
+            type: "Team bluffing and hidden roles",
+            how: [
+                ["Hidden roles", "You're secretly good or evil, and only some players know who's who."],
+                ["Team voting", "Leaders propose who goes on each quest, and everyone votes on it."],
+                ["Secret sabotage", "Quest cards are played face down, so one evil player can sink a quest without being seen."],
+            ],
+        },
+        "calico": {
+            type: "Tile-laying puzzle",
+            how: [
+                ["Tile placement", "Add one patch per turn to your own quilt, then draw another."],
+                ["Pattern building", "Groups of a colour earn buttons, and patterns in the right shape attract cats."],
+                ["Personal goals", "Goal tiles ask for certain mixes around them, which rarely agree with your other plans."],
+            ],
+        },
+        "cascadia": {
+            type: "Tile-laying puzzle",
+            how: [
+                ["Open drafting", "Pick a habitat tile and the animal token paired with it."],
+                ["Tile placement", "Grow your own landscape and keep matching habitats connected."],
+                ["Changing scoring", "Each animal scores for a different layout, set by cards that vary from game to game."],
+            ],
+        },
+        "castles-of-burgundy": {
+            type: "Strategy game about dice and tile laying",
+            how: [
+                ["Dice as actions", "Your two dice decide which tiles you can take and where you can place them."],
+                ["Tile placement", "Fill in your estate, scoring more for finishing areas early."],
+                ["Bonus chains", "Many tiles give an extra action when placed, so good turns run on."],
+            ],
+        },
+        "catan": {
+            type: "Trading and building classic",
+            how: [
+                ["Dice for resources", "Each roll pays out to anyone who has built next to that number."],
+                ["Trading", "Swap resources with other players on your turn, on whatever terms you can get."],
+                ["Route building", "Extend roads and settlements to claim good spots before they're gone."],
+            ],
+        },
+        "codenames": {
+            type: "Team word-guessing party game",
+            how: [
+                ["One-word clues", "The spymaster gives a word and a number that link several words on the grid."],
+                ["Team deduction", "Teammates talk it over, then choose which words were meant."],
+                ["Push your luck", "You can keep guessing, but a wrong word helps the other team or ends the game."],
+            ],
+        },
+        "coup": {
+            type: "Bluffing card game",
+            how: [
+                ["Bluffing", "Claim any character's power, whether or not you're holding that card."],
+                ["Challenging", "Anyone can call you out. Whoever is wrong loses a card."],
+                ["Player elimination", "Lose both cards and you're out. The last player left wins."],
+            ],
+        },
+        "deep-regrets": {
+            type: "Horror fishing game with dice and luck",
+            how: [
+                ["Dice rolling", "Roll each day, then spend the dice to catch fish or move into deeper water."],
+                ["Push your luck", "Deeper fish are bigger and nastier. Regrets let you hold more dice, but they cost you at the end."],
+                ["Upgrades", "Sell your catch for better gear, eat it, or mount it for points."],
+            ],
+        },
+        "dice-throne": {
+            type: "Head-to-head dice battler",
+            how: [
+                ["Dice rolling", "Roll up to three times, keeping the dice you like, to trigger an attack."],
+                ["Unique heroes", "Every hero has their own dice, abilities and cards."],
+                ["Card play", "Spend combat points on cards that change dice or upgrade your abilities."],
+            ],
+        },
+        "dnup": {
+            type: "Card-shedding game",
+            how: [
+                ["Hand shedding", "Empty your hand by playing sets of matching numbers."],
+                ["Beating sets", "Beat somebody's set and they take it back into their hand, upside down."],
+                ["Two-way cards", "Each card has a number at both ends. Use a turn to flip your whole hand."],
+            ],
+        },
+        "dune-imperium": {
+            type: "Strategy game of worker placement and deckbuilding",
+            how: [
+                ["Worker placement", "Send agents to spots on the board. Your cards decide where they're allowed to go."],
+                ["Deckbuilding", "Buy stronger cards for the deck you draw from each round."],
+                ["Conflict", "Commit troops each round to fight for a prize, with secret cards to swing it."],
+            ],
+        },
+        "eldritch-horror": {
+            type: "Co-op horror adventure",
+            how: [
+                ["Co-op", "Everyone plays together against the game."],
+                ["Dice tests", "Roll against your skills to fight monsters and get through encounters."],
+                ["Story encounters", "Cards read out a short story wherever you end up, with choices and consequences."],
+            ],
+        },
+        "everdell": {
+            type: "Worker placement and tableau building",
+            how: [
+                ["Worker placement", "Send critters out to collect resources and use special spots."],
+                ["Tableau building", "Build a city of up to fifteen cards that help and score with each other."],
+                ["Seasons", "Call your workers home when you're ready, moving on to a new season with more of them."],
+            ],
+        },
+        "exploding-kittens": {
+            type: "Silly luck-based card game",
+            how: [
+                ["Push your luck", "End every turn by drawing a card and hoping it isn't the kitten."],
+                ["Action cards", "Skip turns, peek at the deck or make somebody else draw."],
+                ["Player elimination", "Explode without a defuse and you're out. The last one standing wins."],
+            ],
+        },
+        "fate-of-the-fellowship": {
+            type: "Co-op strategy adventure, based on Pandemic",
+            how: [
+                ["Co-op", "You win or lose together, helping Frodo carry the Ring to Mordor."],
+                ["Two characters each", "Everyone runs two heroes, each with their own abilities."],
+                ["Rising threat", "After each turn the shadow's forces spread, and some cards bring earlier trouble back."],
+                ["Objectives", "Alongside destroying the Ring, each game has its own set of goals to finish."],
+            ],
+        },
+        "flamecraft": {
+            type: "Cozy worker placement and card game",
+            how: [
+                ["Worker placement", "Visit a shop with your dragon to gather goods or enchant it."],
+                ["Card play", "Place artisan dragons in shops to make them better for everyone."],
+                ["Combos", "Gather and you can use one dragon there, or enchant the shop and use them all."],
+            ],
+        },
+        "herd-mentality": {
+            type: "Party game about matching the crowd",
+            how: [
+                ["Secret answers", "Everyone writes down an answer at the same time."],
+                ["Majority scoring", "Only the most popular answer earns cows."],
+                ["The pink cow", "Give the only odd answer out and you can't win until you pass it on."],
+            ],
+        },
+        "love-letter": {
+            type: "Quick deduction card game",
+            how: [
+                ["Draw one, play one", "You hold a single card, so every turn is a choice between two."],
+                ["Deduction", "Work out what others are holding from what they've played."],
+                ["Knockouts", "Card effects put players out of the round. The last one in, or the highest card, wins it."],
+            ],
+        },
+        "monikers": {
+            type: "Team party game with charades",
+            how: [
+                ["Three rounds", "Describe freely, then with one word, then only by acting."],
+                ["Memory", "The same cards return every round, so listening pays off."],
+                ["Teams against the clock", "Get your team to guess as many as they can before time runs out."],
+            ],
+        },
+        "one-night-werewolf": {
+            type: "Fast hidden-role party game",
+            how: [
+                ["Hidden roles", "Werewolves hide among villagers, each with their own night-time job."],
+                ["Role swapping", "Cards move around during the night, so you may not be who you think."],
+                ["One vote", "A single argument, then everybody points at a suspect."],
+            ],
+        },
+        "parks-europe": {
+            type: "Relaxed set collection and hiking game",
+            how: [
+                ["Trail movement", "Move a hiker as far forward as you like. There's no going back."],
+                ["Set collection", "Gather the right mix of resources to visit parks for points."],
+                ["Extra climbs", "Hand in a carabiner to take a stop's via ferrata action too, but the snow you pick up fills your pack."],
+            ],
+        },
+        "poetry-for-neanderthals-nsfw-edition": {
+            type: "Rude word-guessing party game",
+            how: [
+                ["One-syllable clues", "Describe the secret phrase using only short words."],
+                ["Teams against the clock", "Your team shouts guesses until time runs out."],
+                ["Penalties", "Use a longer word and the other team gets to bonk you."],
+            ],
+        },
+        "quacks": {
+            type: "Push-your-luck bag builder",
+            how: [
+                ["Bag building", "Buy new ingredients and add them to the bag you draw from."],
+                ["Push your luck", "Keep drawing for a better potion, or stop before it explodes."],
+                ["Playing at once", "Everyone brews at the same time, so nobody waits around."],
+            ],
+        },
+        "radlands": {
+            type: "Two-player card duel",
+            how: [
+                ["Hand management", "Play cards for their full effect, or throw them away for a quick bonus."],
+                ["Shared deck", "You both draw from the same cards, so there's no deck to build beforehand."],
+                ["Lane defence", "People stand in front of your camps and have to be dealt with first."],
+            ],
+        },
+        "ransom-notes": {
+            type: "Creative word party game",
+            how: [
+                ["Word magnets", "Build an answer from whatever random words you've drawn."],
+                ["Everyone at once", "All players answer the same prompt against the clock."],
+                ["Judging", "A rotating judge chooses the winner."],
+            ],
+        },
+        "red-rising": {
+            type: "Hand management card game",
+            how: [
+                ["Play one, take one", "Place a card for its effect, then pick up another from a different spot."],
+                ["Hand building", "The cards left in your hand at the end are most of your score."],
+                ["Card combos", "Characters score more, or less, depending on who else you're holding."],
+            ],
+        },
+        "root": {
+            type: "Asymmetric war game",
+            how: [
+                ["Different factions", "Every player has their own rules, actions and way to score."],
+                ["Area control", "Fight over clearings in the forest and what's built there."],
+                ["Hand management", "The same cards are used to craft, move, recruit and fight."],
+            ],
+        },
+        "scythe": {
+            type: "Engine-building strategy game on a map",
+            how: [
+                ["Engine building", "Upgrade your actions so each one does more and costs less."],
+                ["Area control", "Spread workers and mechs over the map to hold land and resources."],
+                ["Action selection", "Choose one section of your board each turn, never the same twice in a row."],
+                ["Hidden bidding", "Combat is settled by secretly spending power."],
+            ],
+        },
+        "splendor": {
+            type: "Engine-building card game",
+            how: [
+                ["Set collection", "Collect gems of the right colours to buy cards."],
+                ["Engine building", "Every card is a permanent discount on the next one."],
+                ["Racing", "Reserve a card you need before somebody else takes it."],
+            ],
+        },
+        "the-chameleon": {
+            type: "Social deduction party game",
+            how: [
+                ["Hidden role", "One player doesn't know the secret word and has to fake it."],
+                ["One-word clues", "Say enough to prove you know, without giving it away."],
+                ["Voting", "Everybody accuses someone. A caught Chameleon can still guess the word."],
+            ],
+        },
+        "wavelength": {
+            type: "Team guessing party game",
+            how: [
+                ["Clue giving", "Give one clue that sits at the right spot between two opposites."],
+                ["Team discussion", "Teammates argue about where to turn the dial."],
+                ["Closeness scoring", "The nearer you get to the target, the more you score."],
+            ],
+        },
+        "wingspan": {
+            type: "Engine-building card game",
+            how: [
+                ["Engine building", "Each bird makes its habitat's action stronger for the rest of the game."],
+                ["Tableau building", "Fill three rows with birds, paying with food and eggs."],
+                ["Dice for food", "Food comes from dice in a birdfeeder that everyone shares."],
+            ],
+        },
+        "avalon-the-riven-veil": {
+            type: "Area control and exploration strategy game",
+            how: [
+                ["Area control", "Spread your forces over the isle and hold regions for points."],
+                ["Exploration", "Regions start face down and are revealed as you go."],
+                ["Choosing at once", "Everyone picks what to do at the same time, so you have to guess what the others are planning."],
+            ],
+        },
+        "cultured-swines": {
+            type: "Party game for pairs",
+            how: [
+                ["Partners", "You play as a pair and win as a pair."],
+                ["Secret ranking", "Both of you rank the same answers without conferring."],
+                ["Betting", "Wager on how well you'll match before the reveal."],
+            ],
+        },
+        "endeavor-deep-sea": {
+            type: "Action selection and exploration strategy game",
+            how: [
+                ["Action selection", "Assign your crew to travel, dive, journal, conserve and more."],
+                ["Growing abilities", "Move up tracks to hire better specialists and do more every round."],
+                ["Exploration", "Reveal new ocean zones, deeper each time."],
+                ["Missions", "A different mission each game sets the goals, played against each other or together."],
+            ],
+        },
+        "feed-the-kraken": {
+            type: "Hidden-role bluffing for big groups",
+            how: [
+                ["Hidden roles", "Sailors, pirates and a cult each want the ship to end up somewhere else."],
+                ["Secret navigation", "The captain's officers choose the course from cards only they have seen."],
+                ["Mutiny", "Everyone can commit guns to overthrow the captain."],
+            ],
+        },
+        "greenwood": {
+            type: "Heavy strategy game with card abilities",
+            how: [
+                ["Companion cards", "Build up a fellowship of companions whose abilities you can use."],
+                ["Shared clan powers", "In the advanced game, anyone can use the ability of any clan in play, not just their own."],
+                ["Dealing with threats", "You need enough strength, and the right companions, to get creatures out safely."],
+            ],
+        },
+        "inis-3rd-edition": {
+            type: "Area control with card drafting",
+            how: [
+                ["Card drafting", "Pass hands around each round, so you know some of what others hold."],
+                ["Area control", "Move clans, build and take charge of territories on a growing map."],
+                ["Three ways to win", "Lead rival clans, spread over enough territories, or be present at enough sanctuaries."],
+            ],
+        },
+        "kingdom-come-deliverance": {
+            type: "Epic adventure game with deckbuilding",
+            how: [
+                ["Deckbuilding", "Start with ten cards, earn skill points to buy better ones and get rid of the weak ones."],
+                ["Open map", "Travel around Bohemia and choose where to go and who to help."],
+                ["Skill tests", "Play cards whose symbols match the test. Drawing extra ones makes it a push-your-luck moment."],
+                ["Branching stories", "City storylines can go different ways, depending on your choices."],
+            ],
+        },
+        "lost-ruins-of-arnak": {
+            type: "Deckbuilding and worker placement",
+            how: [
+                ["Worker placement", "Send two archaeologists to camp or out to newly found sites."],
+                ["Deckbuilding", "Buy items and artifacts to add to your deck."],
+                ["Research track", "Spend resources to climb for bonuses and a lot of points."],
+            ],
+        },
+        "pax-pamir-second-edition": {
+            type: "Political strategy with cards",
+            how: [
+                ["Tableau building", "Buy cards for your court. Each gives actions you can use on later turns."],
+                ["Shifting loyalty", "Back one of three powers and switch when it suits you."],
+                ["Area influence", "Armies, roads, tribes and spies fight over the map and the players' courts."],
+                ["Scoring checks", "Points only come at certain moments, so timing matters."],
+            ],
+        },
+        "pirates-of-maracaibo": {
+            type: "Exploration and engine-building game",
+            how: [
+                ["Card grid movement", "Sail over a sea made of cards and use the one you land on."],
+                ["Engine building", "Ship upgrades and crew make later turns stronger."],
+                ["Many paths to points", "Raid, explore, bury treasure or collect the right cards."],
+            ],
+        },
+        "realm-of-reckoning": {
+            type: "Strategy game with card drafting",
+            how: [
+                ["Card drafting", "Take a card, play it, then pass the rest of the hand along."],
+                ["Area influence", "Place acolytes around the map and compete for the most influence in each region."],
+                ["Changing scoring", "Monuments add new ways to score, and pay out at the end of every age that's left."],
+            ],
+        },
+        "sail": {
+            type: "Two-player co-op card game",
+            how: [
+                ["Trick-taking", "Each of you plays a card, following suit if you can. The highest card of the suit that was led wins."],
+                ["Card combos", "The symbols on both cards decide what happens, and the ship drifts towards whoever won."],
+                ["Silent teamwork", "You can't talk about your hand, so you learn to read each other."],
+            ],
+        },
+        "the-fellowship-of-the-ring-trick-taking-game": {
+            type: "Co-op trick-taking campaign",
+            how: [
+                ["Trick-taking", "Play a card each, following suit if you can. The highest one wins the trick."],
+                ["Character goals", "Everyone has their own target, such as winning certain cards, and all must succeed."],
+                ["Story chapters", "Eighteen chapters add new characters and rules as you go."],
+            ],
+        },
     };
 
     const TAG_LABEL = {
@@ -2258,6 +2795,7 @@
 
     let stepPhoto = null;
     let shownPhoto = null; // link of the photo on show in the modal
+    let onPhotoShown = null; // keeps the editing buttons in step with it
     const roomy = matchMedia("(min-width: 641px) and (min-height: 600px)");
 
     function sized(url, width) {
@@ -2294,12 +2832,14 @@
         function show(item) {
             current = item;
             shownPhoto = item.url || kept[0];
+            if (onPhotoShown) setTimeout(onPhotoShown);
             items.forEach(function (it) {
                 it.btn.setAttribute("aria-pressed", String(it === item));
             });
             big.classList.remove("loaded");
             if (item.url) {
                 big.alt = item.label;
+                applyFit(big, item.url, false);
                 big.src = sized(item.url, roomy.matches ? 1400 : 900);
                 cover.appendChild(big);
             } else {
@@ -2389,7 +2929,7 @@
             row.appendChild(btn);
         }
         if (shownPhoto)
-            button("Remove photo", function () {
+            button("Remove", function () {
                 removed.push(shownPhoto);
             });
         const gone = removedFrom(gslug);
@@ -2398,11 +2938,46 @@
                 removed.splice(removed.indexOf(gone[gone.length - 1]), 1);
             });
         cover.appendChild(row);
+
+        // Crop or not: only offered when the picture isn't square.
+        const fitBtn = document.createElement("button");
+        fitBtn.className = "edit-btn fit-btn";
+        row.appendChild(fitBtn);
+        function shown() {
+            return (
+                cover.querySelector("img.photo") || cover.querySelector("img")
+            );
+        }
+        function refresh() {
+            const img = shown();
+            const w = img && img.complete ? img.naturalWidth : 0;
+            const h = w ? img.naturalHeight : 0;
+            fitBtn.hidden = !shownPhoto || !w || Math.abs(w / h - 1) < 0.02;
+            fitBtn.textContent =
+                img && img.classList.contains("fill")
+                    ? "Show whole"
+                    : "Fill square";
+        }
+        fitBtn.addEventListener("click", function () {
+            const img = shown();
+            const isCover = !img.classList.contains("photo");
+            const next = img.classList.contains("fill") ? "whole" : "fill";
+            if (next === usualFit(isCover)) delete fit.each[shownPhoto];
+            else fit.each[shownPhoto] = next;
+            applyFit(img, shownPhoto, isCover);
+            saveFit();
+            refresh();
+        });
+        // "load" doesn't bubble, so listen on the way down.
+        cover.addEventListener("load", refresh, true);
+        onPhotoShown = refresh;
+        refresh();
     }
 
     function fillPhotos(g, gslug, card) {
         const pics = modalBody.querySelector(".modal-pics");
         pics.textContent = "";
+        onPhotoShown = null;
         // Reuse the card's cover so an already-loaded image carries over.
         const cover = card.querySelector(".cover").cloneNode(true);
         // A copy of a picture that's still loading has to reveal itself.
@@ -2423,6 +2998,16 @@
         const gslug = slugify(g.name);
         const bgg = BGG[gslug] || "";
         const desc = LONG[gslug] || g.blurb;
+        const kind = KIND[gslug];
+        const mechanics = kind
+            ? "<h3>How it plays</h3><dl class='mechanics'>" +
+              kind.how
+                  .map(function (m) {
+                      return "<dt>" + m[0] + "</dt><dd>" + m[1] + "</dd>";
+                  })
+                  .join("") +
+              "</dl>"
+            : "";
         const tagChips = g.tags
             .map(function (t) {
                 return "<span class='tag'>" + (TAG_LABEL[t] || t) + "</span>";
@@ -2444,9 +3029,11 @@
             " players · " +
             g.time +
             "</p>" +
+            (kind ? "<p class='kind'>" + kind.type + "</p>" : "") +
             "<p class='blurb'>" +
             desc +
             "</p>" +
+            mechanics +
             "<div class='taglist'>" +
             tagChips +
             "</div>" +
@@ -2569,6 +3156,42 @@
     } catch (e) {}
     if (new URLSearchParams(location.search).has("edit"))
         store.set("editPhotos", "on");
+    function fitText(f) {
+        return JSON.stringify([f.all, Object.entries(f.each).sort()]);
+    }
+    let fit = { all: PHOTO_FIT.all, each: Object.assign({}, PHOTO_FIT.each) };
+    try {
+        const saved = JSON.parse(store.get("photoFit"));
+        // A newly published setting takes over from what's saved here.
+        if (saved && saved.base === fitText(PHOTO_FIT) && saved.fit.each)
+            fit = saved.fit;
+    } catch (e) {}
+    function usualFit(isCover) {
+        return fit.all || (isCover ? "fill" : "whole");
+    }
+    function applyFit(img, url, isCover) {
+        const now = fit.each[url] || usualFit(isCover);
+        img.classList.toggle("fill", now === "fill");
+        img.classList.toggle("whole", now === "whole");
+        return now;
+    }
+    function applyFitToCovers() {
+        document
+            .querySelectorAll(".card .cover img, .modal .cover > img")
+            .forEach(function (img) {
+                if (!img.classList.contains("photo"))
+                    applyFit(img, img.dataset.url, true);
+            });
+    }
+    function saveFit() {
+        store.set(
+            "photoFit",
+            JSON.stringify({ base: fitText(PHOTO_FIT), fit: fit }),
+        );
+        applyFitToCovers();
+        updateEditBar();
+    }
+
     let editing =
         store.get("editPhotos") === "on" ||
         new URLSearchParams(location.search).has("edit");
@@ -2665,6 +3288,8 @@
             if (n < sources.length) img.src = sources[n];
             else img.remove();
         });
+        img.dataset.url = url || "";
+        applyFit(img, img.dataset.url, true);
         if (g.zoom && url === original) img.style.transform = "scale(" + g.zoom + ")";
         img.src = sources[0];
         cover.appendChild(img);
@@ -2679,20 +3304,146 @@
         });
     });
     const wishGrid = document.getElementById("wishgrid");
+    const wishCards = new Map(); // slug -> card
     WISHLIST.forEach(function (g) {
-        addCard(g, wishGrid);
+        wishCards.set(slugify(g.name), addCard(g, wishGrid));
     });
     document.getElementById("wish-empty").hidden = WISHLIST.length > 0;
 
-    /* The bar along the bottom while editing photos. */
+    /* Wishlist ranking. While editing, your order is kept in this browser
+       until a new WISH_RANK is published, which then takes over. */
+    function wishOnly(slugs) {
+        return slugs.filter(function (slug, i) {
+            return wishCards.has(slug) && slugs.indexOf(slug) === i;
+        });
+    }
+    const publishedRank = wishOnly(WISH_RANK);
+    let ranking = publishedRank.slice();
+    try {
+        const saved = JSON.parse(store.get("wishRank"));
+        if (saved && saved.base === publishedRank.join())
+            ranking = wishOnly(saved.order);
+    } catch (e) {}
+
+    function setRank(slug, to) {
+        ranking = ranking.filter(function (s) {
+            return s !== slug;
+        });
+        if (to >= 0) ranking.splice(to, 0, slug);
+        store.set(
+            "wishRank",
+            JSON.stringify({ base: publishedRank.join(), order: ranking }),
+        );
+        const before = new Map();
+        wishCards.forEach(function (card) {
+            before.set(card, card.getBoundingClientRect());
+        });
+        showRanking();
+        updateEditBar();
+        // Slide the cards from where they were, so you can see what moved.
+        if (calm.matches) return;
+        before.forEach(function (was, card) {
+            const now = card.getBoundingClientRect();
+            const x = was.left - now.left;
+            const y = was.top - now.top;
+            if (x || y)
+                card.animate(
+                    [
+                        { transform: "translate(" + x + "px," + y + "px)" },
+                        { transform: "none" },
+                    ],
+                    { duration: 320, easing: "cubic-bezier(0.3, 0, 0.15, 1)" },
+                );
+        });
+    }
+
+    function rankControls(g, slug, card) {
+        const at = ranking.indexOf(slug);
+        const row = document.createElement("div");
+        row.className = "rank-edit";
+        ["click", "keydown"].forEach(function (type) {
+            row.addEventListener(type, function (e) {
+                e.stopPropagation(); // don't open the game
+            });
+        });
+        function change(to, control) {
+            setRank(slug, to);
+            const row = card.querySelector(".rank-edit");
+            let el = row.querySelector(control);
+            if (el.disabled) el = row.querySelector("select");
+            el.focus({ preventScroll: true });
+        }
+        const select = document.createElement("select");
+        select.setAttribute("aria-label", "Rank for " + g.name);
+        select.add(new Option("No rank", "-1"));
+        const places = ranking.length + (at < 0 ? 1 : 0);
+        for (let i = 0; i < places; i++)
+            select.add(new Option("Rank " + (i + 1), String(i)));
+        select.value = String(at);
+        select.addEventListener("change", function () {
+            change(Number(select.value), "select");
+        });
+        row.appendChild(select);
+        [
+            ["up", "↑", at < 0 ? ranking.length : at - 1, at === 0],
+            ["down", "↓", at + 1, at < 0 || at === ranking.length - 1],
+        ].forEach(function (a) {
+            const btn = document.createElement("button");
+            btn.className = a[0];
+            btn.textContent = a[1];
+            btn.setAttribute("aria-label", "Move " + g.name + " " + a[0]);
+            btn.disabled = a[3];
+            btn.addEventListener("click", function () {
+                change(a[2], "." + a[0]);
+            });
+            row.appendChild(btn);
+        });
+        return row;
+    }
+
+    function showRanking() {
+        const rest = [];
+        WISHLIST.forEach(function (g) {
+            const slug = slugify(g.name);
+            const card = wishCards.get(slug);
+            card.querySelectorAll(".rank, .rank-edit").forEach(function (el) {
+                el.remove();
+            });
+            const at = ranking.indexOf(slug);
+            if (at > -1) {
+                const badge = document.createElement("span");
+                badge.className = "rank" + (at < 3 ? " top" : "");
+                badge.setAttribute("aria-label", "Wishlist rank " + (at + 1));
+                badge.textContent = at + 1;
+                card.querySelector(".cover").appendChild(badge);
+            } else rest.push(slug);
+            if (editing) card.appendChild(rankControls(g, slug, card));
+        });
+        ranking.concat(rest).forEach(function (slug) {
+            wishGrid.appendChild(wishCards.get(slug));
+        });
+    }
+    showRanking();
+
+    /* The bar along the bottom while editing. */
     const editBar = document.createElement("div");
     editBar.className = "edit-bar";
     editBar.innerHTML =
         "<p role='status'></p>" +
+        "<select class='edit-btn' aria-label='How all photos fit'>" +
+        "<option value=''>Usual fit</option>" +
+        "<option value='fill'>Fill all</option>" +
+        "<option value='whole'>All whole</option>" +
+        "</select>" +
         "<button class='edit-btn'>Copy list</button>" +
         "<button class='edit-btn'>Done</button>";
     document.body.appendChild(editBar);
     const copyList = editBar.querySelectorAll("button")[0];
+    const fitAll = editBar.querySelector("select");
+    fitAll.addEventListener("change", function () {
+        fit = { all: fitAll.value, each: {} };
+        saveFit();
+    });
 
     function removedList() {
         const lines = [];
@@ -2706,20 +3457,74 @@
         });
         return lines;
     }
+    function rankChanged() {
+        return ranking.join() !== publishedRank.join();
+    }
+    function rankList() {
+        return ranking.map(function (slug, i) {
+            return i + 1 + ". " + wishCards.get(slug).querySelector("h2").textContent;
+        });
+    }
+    function fitChanged() {
+        return fitText(fit) !== fitText(PHOTO_FIT);
+    }
+    function fitList() {
+        const lines = [
+            "All photos: " +
+                ({ fill: "fill square", whole: "show whole" }[fit.all] ||
+                    "usual fit"),
+        ];
+        GAMES.concat(WISHLIST).forEach(function (g) {
+            allPhotos(slugify(g.name)).forEach(function (url) {
+                if (fit.each[url])
+                    lines.push(
+                        g.name +
+                            " (" +
+                            (fit.each[url] === "fill"
+                                ? "fill square"
+                                : "show whole") +
+                            "): " +
+                            url,
+                    );
+            });
+        });
+        return lines;
+    }
     function updateEditBar() {
         const n = removedList().length;
+        const news = [];
+        if (n) news.push(n + (n === 1 ? " photo" : " photos") + " removed");
+        if (rankChanged()) news.push("ranking changed");
+        if (fitChanged()) news.push("photo fit changed");
+        fitAll.value = fit.all;
         editBar.hidden = !editing;
         document.body.classList.toggle("editing", editing);
-        copyList.hidden = !n;
+        copyList.hidden = !news.length;
         copyList.textContent = "Copy list";
-        editBar.querySelector("p").textContent = n
-            ? n + (n === 1 ? " photo" : " photos") + " removed"
-            : "Open a game to remove photos";
+        const text =
+            news.join(", ") ||
+            "Open a game to edit photos, or rank your wishlist";
+        editBar.querySelector("p").textContent =
+            text.charAt(0).toUpperCase() + text.slice(1);
     }
     copyList.addEventListener("click", function () {
-        const text =
-            "Replace these photos on the board games site:\n" +
-            removedList().join("\n");
+        const photos = removedList();
+        const parts = [];
+        if (photos.length)
+            parts.push(
+                "Replace these photos on the board games site:\n" +
+                    photos.join("\n"),
+            );
+        if (rankChanged())
+            parts.push(
+                "Rank my wishlist on the board games site:\n" +
+                    (rankList().join("\n") || "(no ranking)"),
+            );
+        if (fitChanged())
+            parts.push(
+                "Photo fit on the board games site:\n" + fitList().join("\n"),
+            );
+        const text = parts.join("\n\n");
         function byHand() {
             window.prompt("Copy this list:", text);
         }
@@ -2734,6 +3539,7 @@
         const url = new URL(location.href);
         url.searchParams.delete("edit");
         history.replaceState(null, "", url);
+        showRanking();
         updateEditBar();
     });
     updateEditBar();
