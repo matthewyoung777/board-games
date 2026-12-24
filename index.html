@@ -605,6 +605,84 @@
         outline: 2px solid #f2b65c;
         outline-offset: 2px;
     }
+    /* Phones keep the compact version above. Tablets get a wider one, and
+       computers a big photo with the details beside it. */
+    @media (min-width: 641px) and (min-height: 600px) {
+        .modal {
+            width: min(620px, 100%);
+        }
+        .modal h2 {
+            font-size: 38px;
+        }
+        .modal .meta {
+            font-size: 14px;
+        }
+        .modal .blurb {
+            font-size: 17px;
+        }
+    }
+    @media (min-width: 900px) and (min-height: 600px) {
+        .modal {
+            width: min(1240px, 100%);
+        }
+        .modal-body {
+            display: grid;
+            /* The photo is square, so its width also has to fit the height. */
+            grid-template-columns: min(56%, 100vh - 210px) minmax(0, 1fr);
+            gap: 44px;
+            padding: 32px;
+        }
+        .modal-pics {
+            min-width: 0;
+        }
+        .modal .cover,
+        .thumbs {
+            margin-bottom: 0;
+        }
+        .modal .cover .initials {
+            font-size: 120px;
+        }
+        .thumbs {
+            margin-top: 12px;
+        }
+        .thumb {
+            flex-basis: 76px;
+            height: 76px;
+        }
+        .photo-nav {
+            width: 48px;
+            height: 48px;
+            margin-top: -24px;
+            font-size: 30px;
+        }
+        .modal-info {
+            align-self: center;
+            padding: 44px 16px 12px 0;
+        }
+        .modal h2 {
+            font-size: clamp(40px, 4vw, 54px);
+            margin-bottom: 12px;
+        }
+        .modal .meta {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .modal .blurb {
+            font-size: 18px;
+            line-height: 1.65;
+            margin-bottom: 24px;
+        }
+        .modal .tag {
+            font-size: 13px;
+        }
+        .modal-close {
+            top: 16px;
+            right: 16px;
+            width: 44px;
+            height: 44px;
+            font-size: 24px;
+        }
+    }
     body.modal-open {
         overflow: hidden;
     }
@@ -2099,6 +2177,7 @@
     }
 
     let stepPhoto = null;
+    const roomy = matchMedia("(min-width: 641px) and (min-height: 600px)");
 
     function sized(url, width) {
         return url + (url.indexOf("?") > -1 ? "&" : "?") + "width=" + width;
@@ -2130,7 +2209,7 @@
             big.classList.remove("loaded");
             if (item.url) {
                 big.alt = item.label;
-                big.src = sized(item.url, 900);
+                big.src = sized(item.url, roomy.matches ? 1400 : 900);
                 cover.appendChild(big);
             } else {
                 big.remove();
@@ -2219,6 +2298,7 @@
             : "";
         modal.style.setProperty("--c", g.color);
         modalBody.innerHTML =
+            "<div class='modal-pics'></div><div class='modal-info'>" +
             "<h2 id='modal-title'>" +
             g.name +
             "</h2>" +
@@ -2233,10 +2313,11 @@
             "<div class='taglist'>" +
             tagChips +
             "</div>" +
-            bggLink;
+            bggLink +
+            "</div>";
         // Reuse the card's cover so an already-loaded image carries over.
         const cover = card.querySelector(".cover").cloneNode(true);
-        modalBody.insertBefore(cover, modalBody.firstChild);
+        modalBody.querySelector(".modal-pics").appendChild(cover);
         addGallery(g, gslug, cover);
         backdrop.classList.add("open");
         document.body.classList.add("modal-open");
