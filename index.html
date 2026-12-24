@@ -725,6 +725,14 @@
                 <button
                     class="chip"
                     data-group="players"
+                    data-filter="duo"
+                    aria-pressed="false"
+                >
+                    2-player games
+                </button>
+                <button
+                    class="chip"
+                    data-group="players"
                     data-filter="crowd"
                     aria-pressed="false"
                 >
@@ -1488,6 +1496,7 @@
     };
     GAMES.forEach(function (g) {
         const s = slugify(g.name);
+        if (g.players === "2") g.tags.push("duo"); // made for exactly two
         g.tags.push(WEIGHT[s] || "medium");
         g.tags.push(MODE[s] || "competitive");
     });
@@ -1613,6 +1622,7 @@
         long: "45 min or more",
         crowd: "5+ players",
         solo: "Solo option",
+        duo: "2 players only",
         coop: "Co-op",
         competitive: "Competitive",
         light: "Light",
