@@ -1433,7 +1433,7 @@
         "feed-the-kraken": [
             "https://cdn.shopify.com/s/files/1/0274/9631/files/19395-feed-the-kraken-layout1_900x714_3ce57b95-949a-46ae-b322-69134c48c7e2.jpg?v=1744825333",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/501812.jpg?v=1797293138",
-            "https://cdn.shopify.com/s/files/1/0274/9631/products/raw_c62798f8-bdbd-470d-bf5e-f06cd81cb7ac.jpg?v=1652867429",
+            "https://vaultgames.com.au/cdn/shop/files/basic-1.jpg?v=1",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/501814.jpg?v=1797293139",
         ],
         "avalon-the-riven-veil": [
@@ -1491,9 +1491,9 @@
         ],
         "endeavor-deep-sea": [
             "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2025/02/img_5028-jpeg.jpg",
-            "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2025/02/img_5020-jpeg.jpg",
-            "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2025/02/img_5029-jpeg.jpg",
-            "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2025/02/img_5031-jpeg.jpg",
+            "https://www.meeplemountain.com/wp-content/uploads/2025/07/Endeavor-Deep-Sea-4.jpg",
+            "https://www.meeplemountain.com/wp-content/uploads/2025/07/Endeavor-Deep-Sea-3.jpg",
+            "https://www.meeplemountain.com/wp-content/uploads/2025/07/Endeavor-Deep-Sea-1.jpg",
         ],
         "realm-of-reckoning": [
             "https://cdn.shopify.com/s/files/1/1852/7037/files/Realm-Box-Display.jpg?v=1782740922",
@@ -1510,7 +1510,7 @@
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image1_2000.jpg?v=1706713370",
         ],
         "kingdom-come-deliverance": [
-            "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-7.jpg",
+            "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-1.jpg",
             "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-3.jpg",
             "https://boardgamesorted.co.uk/images/reviews/kingdom-come-deliverance-board-1200.webp",
             "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-5.jpg",
@@ -2007,7 +2007,282 @@
        crops them to fit, "whole" shows everything with white around it.
        "all" covers every picture ("" means covers fill and other photos show
        whole) and "each" makes exceptions, keyed by picture link. */
-    const PHOTO_FIT = { all: "", each: {} };
+    const PHOTO_FIT = {
+        all: "",
+        each: {
+            "https://i.nextmedia.com.au/Utils/ImageResizer.ashx?n=https%3a%2f%2fi.nextmedia.com.au%2fNews%2f20260811020334_cultured_swine.jpg&q=80&w=1120&c=0&s=1":
+                "fill",
+            "https://i.nextmedia.com.au/Utils/ImageResizer.ashx?n=https%3a%2f%2fi.nextmedia.com.au%2fNews%2fcultured_swine2.jpg&q=80&w=1120&c=0&s=1":
+                "fill",
+            "https://i.nextmedia.com.au/Utils/ImageResizer.ashx?n=https%3a%2f%2fi.nextmedia.com.au%2fNews%2fcultured_swine3.jpg&q=80&w=1120&c=0&s=1":
+                "fill",
+            "https://i.nextmedia.com.au/Utils/ImageResizer.ashx?n=https%3a%2f%2fi.nextmedia.com.au%2fNews%2fcultured_swine4.jpg&q=80&w=1120&c=0&s=1":
+                "fill",
+            "https://i.nextmedia.com.au/Utils/ImageResizer.ashx?n=https%3a%2f%2fi.nextmedia.com.au%2fNews%2fcultured_swine6.jpg&q=80&w=1120&c=0&s=1":
+                "fill",
+            "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2025/02/img_5028-jpeg.jpg":
+                "fill",
+            "https://www.meeplemountain.com/wp-content/uploads/2025/07/Endeavor-Deep-Sea-4.jpg":
+                "fill",
+            "https://www.meeplemountain.com/wp-content/uploads/2025/07/Endeavor-Deep-Sea-1.jpg":
+                "fill",
+            "https://www.meeplemountain.com/wp-content/uploads/2025/07/Endeavor-Deep-Sea-3.jpg":
+                "fill",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/501812.jpg?v=1797293138":
+                "fill",
+            "https://vaultgames.com.au/cdn/shop/files/basic-1.jpg?v=1":
+                "fill",
+            "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-1.jpg":
+                "fill",
+            "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-3.jpg":
+                "fill",
+            "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-5.jpg":
+                "fill",
+            "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-10.jpg":
+                "fill",
+            "https://boardgamesorted.co.uk/images/reviews/kingdom-come-deliverance-board-1200.webp":
+                "fill",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/204259/539228/CTGPOM01-6__19931.1781634120.png?c=2":
+                "fill",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image2_2000.jpg?v=1778765963":
+                "fill",
+            "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/204259/539227/CTGPOM01-4__99290.1781634120.png?c=2":
+                "fill",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image4_2000.jpg?v=1778765963":
+                "fill",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image5_2000.jpg?v=1778765963":
+                "fill",
+        },
+    };
+
+    /* Photos whose file has empty borders built in. To fill the square they
+       are zoomed past the border: [zoom, move across %, move down %]. */
+    const BORDERS = {
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/anomia-card-game-ventura-games.jpg?v=1788369254":
+            [1.346, -0.5, 0.0],
+        "https://cdn.shopify.com/s/files/1/0563/2897/8616/products/2.jpg?v=1626814174":
+            [1.355, 0.8, -2.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/the-resistance-avalon-indie-boards-and-cards-2.jpg?v=1788368274":
+            [1.319, -2.6, -0.2],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/the-resistance-avalon-indie-boards-and-cards-3.jpg?v=1788368276":
+            [3.472, 3.0, 22.6],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/calico-aeg-3.jpg?v=1788485145":
+            [1.298, -0.3, 0.3],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/calico-aeg-2.jpg?v=1788485143":
+            [1.055, -0.4, -0.5],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/calico-aeg.webp?v=1788485141":
+            [1.520, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/cascadia-aeg-2.png?v=1788481729":
+            [1.101, 0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/cascadia-aeg-8.png?v=1788481742":
+            [1.101, 0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/cascadia-aeg-14.png?v=1788481757":
+            [1.101, 0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/cascadia-aeg-16.png?v=1788481761":
+            [1.101, 0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/cascadia-aeg-12.png?v=1788481751":
+            [1.101, 0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/6edb962926804a7d810fcb736a0707ad.jpg?v=1786424432":
+            [1.580, 1.0, -0.8],
+        "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/538f6c879a7848acbd776bca1fe0b9a2.jpg?v=1786424432":
+            [2.350, -0.9, -7.9],
+        "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/5f7c2fc4539544af81f4823d72655978.jpg?v=1786424432":
+            [1.645, -0.0, -0.2],
+        "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/807152-Product-1-I-638779484421117663.jpg?v=1742351707":
+            [1.186, -0.0, 0.3],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/CN3081-image2_2000.jpg?v=1741636846":
+            [1.159, -0.3, 3.2],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/CN3081-image4_2000.jpg?v=1741636846":
+            [1.261, 5.7, -0.6],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/CN3081-image3_2000.jpg?v=1741636846":
+            [1.491, -0.6, 0.6],
+        "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/CGE00125_4.jpg?v=1795095202":
+            [1.157, -0.0, -0.2],
+        "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/CGE00125_5.jpg?v=1795095204":
+            [1.135, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/CGE00125_6.jpg?v=1795095205":
+            [1.135, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/CGE00125_3.jpg?v=1795095201":
+            [1.139, -0.0, -0.2],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/coup-board-games-7.jpg?v=1788540900":
+            [1.520, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/coup-board-games-9.jpg?v=1788540904":
+            [1.520, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/coup-board-games-10.jpg?v=1788540906":
+            [1.520, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/coup-board-games-13.jpg?v=1788540912":
+            [1.520, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/coup-board-games-14.jpg?v=1788540913":
+            [1.520, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0274/9631/products/mbodt101_web_back.jpg?v=1597369632":
+            [1.238, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/DWD01000-image1_2000.jpg?v=1778768396":
+            [1.208, -0.2, -0.3],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/DWD01000-image2_2000.jpg?v=1778768396":
+            [1.531, 0.8, -4.2],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/DWD01000-image3_2000.jpg?v=1778768396":
+            [1.364, 0.3, -3.4],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/DWD01000-image4_2000.jpg?v=1778768396":
+            [1.083, 0.3, 0.5],
+        "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/FFGEH01_2.jpg?v=1795112134":
+            [1.324, -0.0, 1.2],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/EH01-image4_2000.jpg?v=1690842440":
+            [2.257, -0.3, 0.6],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/EH01-image3_2000.jpg?v=1690842440":
+            [1.346, -0.0, 0.0],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/EH01-image5_2000.jpg?v=1690842440":
+            [1.403, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0559/8245/6947/products/STG2654EN-EverdellStandardEdition2ndEdition_3.png?v=1773236977":
+            [1.497, -1.1, -1.5],
+        "https://cdn.shopify.com/s/files/1/0559/8245/6947/products/STG2654EN-EverdellStandardEdition2ndEdition_7.png?v=1773236977":
+            [1.520, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/everdell-starling-games-5.jpg?v=1788558246":
+            [1.520, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0345/9180/1483/files/EKOEBackUpdate1400x1400_e3db9871-58cc-49bb-bb94-c6ca61659bf2.png?v=1741033179":
+            [2.008, -0.3, 1.5],
+        "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/ZMGPSM0101_4_3279099e-91a0-479b-91d8-ff8cfbc2d876.jpg?v=1797530964":
+            [1.058, -2.8, -1.2],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/the-lord-of-the-rings-fate-of-the-fellowship-a-pandemic-system-game-z-man-games-3.jpg?v=1788668796":
+            [1.486, -1.5, 0.6],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/the-lord-of-the-rings-fate-of-the-fellowship-a-pandemic-system-game-z-man-games-5.jpg?v=1788668799":
+            [1.092, -0.0, 2.3],
+        "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/6a4f815fa24d4620a616d4deec36cd92.jpg?v=1776072193":
+            [1.346, -0.0, 0.0],
+        "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/bada9254d777412891673c66eba76716.jpg?v=1776072193":
+            [1.350, -0.0, 0.2],
+        "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/2fed21b16e0d433e8f5fb2e3f8c73f3b.jpg?v=1786003221":
+            [1.403, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/82cd073537a645c9b904f695cdc9b8d6_cc85f16b-ad50-4592-8be8-df8c0a0c1dbb.jpg?v=1786003221":
+            [1.520, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/83e2dca084bf47d1a878d5d5bd1b586a.jpg?v=1786003221":
+            [1.412, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/ZMGLLS0101_4.jpg?v=1797531605":
+            [1.257, -0.0, 0.2],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MON00REV-image2_2000.jpg?v=1786026535":
+            [1.341, 0.5, -4.2],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MON00REV-image3_2000.jpg?v=1786026535":
+            [1.723, -0.2, -1.9],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MON00REV-image4_2000.jpg?v=1786026535":
+            [1.155, -0.1, 0.1],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/one-night-ultimate-werewolf-bezier-games-3.jpg?v=1788383812":
+            [1.480, -0.0, 0.2],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/one-night-ultimate-werewolf-bezier-games-4.jpg?v=1788383814":
+            [1.978, -0.5, 0.2],
+        "https://cdn.shopify.com/s/files/1/0345/9180/1483/products/PFN-NSFW_BoxComponents1.png?v=1680291125":
+            [1.776, -0.2, 0.9],
+        "https://cdn.shopify.com/s/files/1/0345/9180/1483/products/PFN-NSFW_Box_Quarter.png?v=1678407354":
+            [1.586, 3.0, -1.8],
+        "https://cdn.shopify.com/s/files/1/0345/9180/1483/products/PFN-NSFW_Box_Back.png?v=1680291125":
+            [1.998, 1.0, -0.2],
+        "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/8f33fb62d66844f5ae4d31cd7e1828a4_d1bb566a-d96d-42e5-ac65-7399f5600900.jpg?v=1780460120":
+            [2.894, 1.1, 2.5],
+        "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/ASMSCSPL01US24A_3_451d67dd-ee30-4f73-a847-8c56da587ff3.jpg?v=1795082390":
+            [1.129, 0.1, 0.4],
+        "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/ASMSCSPL01US24A_2_bffe1d13-c203-400d-a0e2-d2d241757b05.jpg?v=1795082389":
+            [1.383, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/the-chameleon-big-potato-games-3.jpg?v=1788329671":
+            [1.114, -0.4, 1.4],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/the-chameleon-big-potato-games-2.jpg?v=1788329670":
+            [1.072, -0.0, -0.8],
+        "https://cdn.shopify.com/s/files/1/0024/9803/5810/products/529282-Product-1-I-637635775102199220.jpg?v=1627970709":
+            [1.281, -7.6, 1.4],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/wavelength-asmodee.webp?v=1788557762":
+            [1.520, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/wavelength-asmodee-2.webp?v=1788557763":
+            [1.520, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/WAV01-image3_2000.jpg?v=1690494740":
+            [1.277, -1.6, 1.3],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/products/WAV01-image2_2000.jpg?v=1690494740":
+            [2.125, -0.3, -0.8],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/root-base-game-leder-games-5.webp?v=1788295837":
+            [1.520, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/root-base-game-leder-games-8.webp?v=1788295841":
+            [1.526, -0.0, 0.2],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/root-base-game-leder-games-6.webp?v=1788295839":
+            [1.526, -0.0, 0.2],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/root-base-game-leder-games-7.webp?v=1788295840":
+            [1.526, -0.0, 0.2],
+        "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/LED01000_2.jpg?v=1795262199":
+            [1.969, 2.0, 0.5],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/herd-mentality-big-potato-games-2.jpg?v=1788466430":
+            [1.686, -0.2, -0.0],
+        "https://cdn.shopify.com/s/files/1/0525/4565/0856/files/Herd-Exp-Pack_Card_Example_1.jpg?v=1727637491":
+            [1.753, -1.5, -1.5],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/herd-mentality-big-potato-games-7.jpg?v=1788466437":
+            [1.328, -0.6, 0.0],
+        "https://cdn.shopify.com/s/files/1/0274/9631/products/d26b8f890700--Radlands-Render-0-72eba1.jpg?v=1660015076":
+            [1.654, -0.0, -4.1],
+        "https://cdn.shopify.com/s/files/1/0274/9631/products/d26b8f890700--Radlands-Render-3-3160eb.jpg?v=1660015089":
+            [1.654, -0.0, -4.7],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/radlands-cult-of-chrome-roxley-3.webp?v=1788683152":
+            [1.808, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/33effa13ff91412b8ba48082f3ebdd0b.jpg?v=1790758838":
+            [2.028, 0.3, 0.0],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/SEV07-prodimages-image4_2000.jpg?v=1690494987":
+            [1.078, 0.1, -0.0],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/SEV07-prodimages-image6_2000.jpg?v=1690494982":
+            [1.166, 2.8, -0.0],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/SEV07-prodimages-image5_2000.jpg?v=1690494981":
+            [1.159, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0274/9631/files/19395-feed-the-kraken-layout1_900x714_3ce57b95-949a-46ae-b322-69134c48c7e2.jpg?v=1744825333":
+            [1.063, -0.0, 0.2],
+        "https://vaultgames.com.au/cdn/shop/files/basic-1.jpg?v=1":
+            [1.704, 0.0, -0.1],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/501814.jpg?v=1797293139":
+            [1.294, -0.5, -4.5],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678582.jpg?v=1797823591":
+            [1.105, -0.0, 0.2],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678579_221be0a1-0ef7-41bb-8e97-5b622e17a366.jpg?v=1797823591":
+            [1.074, -0.0, -1.6],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678581_c4cd5ba5-834e-47de-b13d-b36506b07986.jpg?v=1797823591":
+            [1.209, -0.0, 1.3],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678586_2e04dc4d-07c7-43a1-b407-eff413234ff2.jpg?v=1797823591":
+            [1.256, -0.0, -1.4],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/678588_935a09e7-4b20-43b2-99de-31a2e310cf1a.jpg?v=1797823591":
+            [1.349, -0.0, -1.8],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/KOL-INI-001-477-image1_2000.jpg?v=1770311166":
+            [1.055, -0.8, -1.8],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/KOL-INI-001-477-image2_2000.jpg?v=1770311166":
+            [1.503, -0.0, -1.7],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/inis-matagot-4.jpg?v=1788660606":
+            [1.058, 0.1, -0.1],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/ODLO01-image2_2000.jpg?v=1726521838":
+            [1.069, 1.2, 0.1],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/ODLO01-image3_2000.jpg?v=1726521839":
+            [1.075, 1.7, -0.9],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/ODLO01-image4_2000.jpg?v=1726521839":
+            [1.672, -2.5, -4.2],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/ODLO01-image5_2000.jpg?v=1726521838":
+            [1.672, -2.9, -1.5],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/lost-ruins-of-arnak-czech-games-edition-2.jpg?v=1788498033":
+            [1.355, -0.2, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/lost-ruins-of-arnak-czech-games-edition-3.jpg?v=1788498035":
+            [1.605, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/lost-ruins-of-arnak-czech-games-edition-4.jpg?v=1788498037":
+            [1.761, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/lost-ruins-of-arnak-czech-games-edition-6.jpg?v=1788498040":
+            [1.825, -0.0, -0.0],
+        "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/204259/539228/CTGPOM01-6__19931.1781634120.png?c=2":
+            [1.580, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image2_2000.jpg?v=1778765963":
+            [1.580, -0.0, -0.4],
+        "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/204259/539227/CTGPOM01-4__99290.1781634120.png?c=2":
+            [1.580, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image4_2000.jpg?v=1778765963":
+            [1.580, -0.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/POM01-image5_2000.jpg?v=1778765963":
+            [1.580, -0.0, -0.0],
+        "https://cdn11.bigcommerce.com/s-ua4dd/images/stencil/960w/products/181247/396733/Copy_of_Website_Image_Template_-_2025-04-22T134923.548__51128.1745348268.png?c=2":
+            [1.346, -0.0, 0.0],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image4_2000.jpg?v=1706713370":
+            [1.104, -0.1, -0.0],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image3_2000.jpg?v=1706713370":
+            [1.241, -0.2, -0.2],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image2_2000.jpg?v=1706713370":
+            [1.859, 1.0, -0.0],
+        "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image1_2000.jpg?v=1706713370":
+            [2.195, -0.0, 0.3],
+    };
 
     [GAMES, WISHLIST].forEach(function (list) {
         list.sort(function (a, b) {
@@ -2886,6 +3161,8 @@
                 item.btn.remove();
                 if (current === item) show(items[0]);
             });
+            zoomPastBorder(img, url);
+            img.dataset.url = url;
             img.src = sized(url, 160);
         });
 
@@ -2952,7 +3229,11 @@
             const img = shown();
             const w = img && img.complete ? img.naturalWidth : 0;
             const h = w ? img.naturalHeight : 0;
-            fitBtn.hidden = !shownPhoto || !w || Math.abs(w / h - 1) < 0.02;
+            fitBtn.hidden =
+                !shownPhoto ||
+                !w ||
+                (Math.abs(w / h - 1) < 0.02 &&
+                    !(img.classList.contains("photo") && BORDERS[shownPhoto]));
             fitBtn.textContent =
                 img && img.classList.contains("fill")
                     ? "Show whole"
@@ -2965,6 +3246,10 @@
             if (next === usualFit(isCover)) delete fit.each[shownPhoto];
             else fit.each[shownPhoto] = next;
             applyFit(img, shownPhoto, isCover);
+            modalBody.querySelectorAll(".thumb img").forEach(function (t) {
+                if (!isCover && t.dataset.url === shownPhoto)
+                    zoomPastBorder(t, shownPhoto);
+            });
             saveFit();
             refresh();
         });
@@ -3173,7 +3458,16 @@
         const now = fit.each[url] || usualFit(isCover);
         img.classList.toggle("fill", now === "fill");
         img.classList.toggle("whole", now === "whole");
+        if (!isCover) zoomPastBorder(img, url);
         return now;
+    }
+    function zoomPastBorder(img, url) {
+        const b = BORDERS[url];
+        const fills = (fit.each[url] || usualFit(false)) === "fill";
+        img.style.transform =
+            b && fills
+                ? "translate(" + b[1] + "%, " + b[2] + "%) scale(" + b[0] + ")"
+                : "";
     }
     function applyFitToCovers() {
         document
@@ -3441,7 +3735,11 @@
     const copyList = editBar.querySelectorAll("button")[0];
     const fitAll = editBar.querySelector("select");
     fitAll.addEventListener("change", function () {
-        fit = { all: fitAll.value, each: {} };
+        // Going back to the usual fit brings back the published exceptions.
+        fit = {
+            all: fitAll.value,
+            each: fitAll.value ? {} : Object.assign({}, PHOTO_FIT.each),
+        };
         saveFit();
     });
 
