@@ -42,9 +42,6 @@
         --ink-2: #2f2245;
         --cream: #f6efe4;
         --lilac: #b4a4cd;
-        --wood: #b0764a;
-        --wood-dark: #7e5232;
-        --wood-edge: #c98f5f;
         --radius: 10px;
     }
     * {
@@ -192,92 +189,118 @@
         color: #8c7ba8;
     }
 
-    .shelf-scroll {
-        margin: 36px -20px 0;
-        padding: 0 20px;
-        overflow-x: auto;
-    }
+    /* An IKEA Kallax: thick frame, thin dividers, square cubes.
+       4 x 2 on its side for wide screens, 2 x 4 upright for phones. */
     .shelf {
-        min-width: 900px;
+        margin: 36px 0 0;
     }
-    .boxes {
+    .kallax {
+        --wall: #17101f;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        padding: 20px;
+        background: linear-gradient(#fbf7f0, #e9e1d5);
+        border-radius: 4px;
+        box-shadow:
+            inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+            0 22px 40px rgba(0, 0, 0, 0.4);
+    }
+    .cube {
+        container-type: inline-size;
+        aspect-ratio: 1 / 1;
+        min-width: 0;
         display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        gap: 4px;
-        height: 250px;
-        padding: 0 14px;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        background: linear-gradient(#0f0a16, var(--wall) 30%, #2a1f3a);
+        box-shadow:
+            inset 0 14px 22px rgba(0, 0, 0, 0.55),
+            inset 9px 0 14px -6px rgba(0, 0, 0, 0.6),
+            inset -9px 0 14px -6px rgba(0, 0, 0, 0.6);
     }
+    /* Box sizes are in cqi, so a stack fills the same share of its cube at
+       any screen size. */
     .spine {
         position: relative;
+        flex: none;
         display: flex;
         align-items: center;
         justify-content: center;
+        width: calc(var(--long) * 1cqi);
+        height: calc(var(--thick) * 1cqi);
+        margin: 1px 0 0;
         border: 0;
-        padding: 0;
-        border-radius: 3px 3px 2px 2px;
+        padding: 0 5px;
+        border-radius: 3px;
         cursor: pointer;
-        transform-origin: bottom center;
+        translate: calc(var(--nudge) * 1cqi) 0;
         transition:
-            transform 0.3s ease,
-            opacity 0.3s ease,
+            transform 0.25s ease,
+            opacity 0.25s ease,
             filter 0.22s ease,
-            width 0.38s ease,
+            height 0.38s ease,
             margin 0.38s ease,
             visibility 0s;
         box-shadow:
-            inset -7px 0 12px rgba(0, 0, 0, 0.34),
-            inset 4px 0 0 rgba(255, 255, 255, 0.16),
-            0 6px 14px rgba(0, 0, 0, 0.35);
+            inset 0 -6px 9px rgba(0, 0, 0, 0.3),
+            inset 0 2px 0 rgba(255, 255, 255, 0.2),
+            0 2px 4px rgba(0, 0, 0, 0.45);
     }
     .spine span,
     .ghost span {
         font-family: "Oswald", sans-serif;
         font-weight: 600;
-        font-size: 13px;
+        font-size: clamp(9.5px, 6cqi, 13.5px);
+        line-height: 1.2;
         letter-spacing: 0.03em;
         white-space: nowrap;
-        writing-mode: vertical-rl;
-        transform: rotate(180deg);
-        color: rgba(20, 12, 32, 0.86);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: rgba(20, 12, 32, 0.88);
         text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
     }
-    .spine:hover,
     .spine:focus-visible {
-        transform: translateY(-14px) rotate(-1.4deg);
+        z-index: 1;
+        transform: scale(1.05);
+        filter: brightness(1.1);
+    }
+    /* Touch screens leave :hover stuck on after a tap. */
+    @media (hover: hover) {
+        .spine:hover {
+            z-index: 1;
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
     }
     .spine:focus-visible {
-        outline: 2px solid var(--cream);
-        outline-offset: 3px;
+        outline: 2px solid #f2b65c;
+        outline-offset: 2px;
     }
-    .spine.lean {
-        transform: rotate(7deg);
-    }
-    .spine.lean:hover,
-    .spine.lean:focus-visible {
-        transform: translateY(-14px) rotate(5deg);
-    }
-    /* Filtered out: lifts off the shelf while its neighbours close the gap.
-       The negative margin swallows the flex gap it would leave behind. */
+    /* Filtered out: slides off its stack while the boxes above drop down. */
     .spine.away {
-        width: 0 !important;
-        min-width: 0;
-        margin-right: -4px;
+        height: 0;
+        margin: 0;
         overflow: hidden;
         opacity: 0;
-        transform: translateY(-70px);
+        transform: translateX(-45%);
         visibility: hidden;
         pointer-events: none;
         transition-delay: 0s, 0s, 0s, 0.12s, 0.12s, 0.5s;
     }
     /* The highlight that runs along the shelf while picking. */
     .spine.hot {
-        transform: translateY(-14px);
-        filter: brightness(1.25);
+        z-index: 1;
+        transform: scale(1.07);
+        filter: brightness(1.3);
+        outline: 2px solid var(--cream);
     }
     .spine.picked {
-        transform: translateY(-34px);
+        z-index: 2;
+        transform: scale(1.16);
         filter: brightness(1.15);
+        outline: 2px solid #f2b65c;
     }
     .spine.out {
         clip-path: inset(50%); /* gone, but still able to hold focus */
@@ -289,6 +312,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        padding: 0 5px;
         overflow: hidden;
         pointer-events: none;
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
@@ -299,22 +323,6 @@
         transition: none;
     }
 
-    .plank {
-        height: 16px;
-        border-radius: 4px;
-        background: linear-gradient(
-            var(--wood-edge),
-            var(--wood) 42%,
-            var(--wood-dark)
-        );
-    }
-    .plank-shadow {
-        height: 10px;
-        margin: 0 22px;
-        border-radius: 0 0 22px 22px;
-        background: rgba(0, 0, 0, 0.3);
-        filter: blur(3px);
-    }
     .shelf-note {
         margin: 14px 0 0;
         text-align: center;
@@ -649,8 +657,12 @@
         .card:hover {
             transform: none;
         }
-        .spine.lean:hover {
-            transform: rotate(7deg);
+    }
+    @media (max-width: 640px) {
+        .kallax {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            padding: 14px;
         }
     }
     @media (max-width: 560px) {
@@ -796,13 +808,9 @@
         </div>
     </header>
 
-    <div class="shelf-scroll">
-        <div class="shelf">
-            <div class="boxes" id="boxes"></div>
-            <div class="plank"></div>
-            <div class="plank-shadow"></div>
-            <p class="shelf-note" id="shelf-note">Tap a box to open it</p>
-        </div>
+    <div class="shelf">
+        <div class="kallax" id="boxes"></div>
+        <p class="shelf-note" id="shelf-note">Tap a box to open it</p>
     </div>
 
     <div class="grid" id="grid"></div>
@@ -869,6 +877,13 @@
             "https://cdn.shopify.com/s/files/1/0274/9631/files/raw_adab427b-09cf-483b-8dbb-906cd28eb6ab.png?v=1785379657&width=900",
         "poetry-for-neanderthals-nsfw-edition":
             "https://cdn.shopify.com/s/files/1/0345/9180/1483/products/PFN-NSFW_Box_Front.png?v=1678407354&width=900",
+        root: "https://cdn.shopify.com/s/files/1/0274/9631/products/pic3799727_5840cc55-5827-4f28-b715-3ecc40da8619.jpg?v=1578609544&width=900",
+        "herd-mentality":
+            "https://cdn.shopify.com/s/files/1/0525/4565/0856/files/HERD_PACKSHOT_1.5x.png?v=1726732836&width=900",
+        radlands:
+            "https://cdn.shopify.com/s/files/1/0024/9803/5810/files/ca91bc05b4f7410c85625fb084d90abf.jpg?v=1790758872&width=900",
+        "7-wonders-duel":
+            "https://cdn.shopify.com/s/files/1/0274/9631/products/pic2576399.jpg?v=1568833988&width=900",
     };
 
     /* Extra photos for the expanded view, keyed by slug. The cover above is
@@ -1046,6 +1061,32 @@
             "https://cdn.shopify.com/s/files/1/0900/3540/products/G59A9284.jpg?v=1681493502",
             "https://cdn.shopify.com/s/files/1/0900/3540/products/G59A9226.jpg?v=1681493502",
             "https://cdn.shopify.com/s/files/1/0900/3540/products/IMG_0216.JPG?v=1681493502",
+        ],
+        root: [
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/root-base-game-leder-games-5.webp?v=1788295837",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/root-base-game-leder-games-8.webp?v=1788295841",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/root-base-game-leder-games-6.webp?v=1788295839",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/root-base-game-leder-games-7.webp?v=1788295840",
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/LED01000_2.jpg?v=1795262199",
+        ],
+        "herd-mentality": [
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/herd-mentality-big-potato-games-2.jpg?v=1788466430",
+            "https://cdn.shopify.com/s/files/1/0525/4565/0856/files/Herd_Mentality_UK_Lifestyle_78.jpg?v=1753804720",
+            "https://cdn.shopify.com/s/files/1/0525/4565/0856/files/Herd-Exp-Pack_Card_Example_1.jpg?v=1727637491",
+            "https://cdn.shopify.com/s/files/1/0525/4565/0856/files/Herd_Mentality_UK_Lifestyle_74.jpg?v=1753804721",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/products/herd-mentality-big-potato-games-7.jpg?v=1788466437",
+        ],
+        radlands: [
+            "https://cdn.shopify.com/s/files/1/0274/9631/products/d26b8f890700--Radlands-Render-0-72eba1.jpg?v=1660015076",
+            "https://cdn.shopify.com/s/files/1/0274/9631/products/d26b8f890700--Radlands-Render-3-3160eb.jpg?v=1660015089",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/VR23924-2.jpg?v=1794530687",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/VR23924-1.jpg?v=1794530687",
+        ],
+        "7-wonders-duel": [
+            "https://cdn.shopify.com/s/files/1/0572/1076/5512/files/ASM7DU-EN01_4_214b9bff-2b71-44f8-a37f-f428f3c104f3.jpg?v=1795080854",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/SEV07-prodimages-image4_2000.jpg?v=1690494987",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/SEV07-prodimages-image6_2000.jpg?v=1690494982",
+            "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/SEV07-prodimages-image5_2000.jpg?v=1690494981",
         ],
     };
 
@@ -1351,6 +1392,46 @@
             tags: ["quick", "crowd"],
             blurb: "Give filthy clues in one-syllable words. Slip up and get bonked with a big blow-up club.",
         },
+        {
+            name: "Root",
+            color: "#D9722E",
+            players: "2–4",
+            time: "60–90 min",
+            w: 46,
+            h: 204,
+            tags: ["long"],
+            blurb: "Adorable woodland animals, vicious little war. Everyone plays by completely different rules.",
+        },
+        {
+            name: "Herd Mentality",
+            color: "#EE6FA8",
+            players: "4–20",
+            time: "20–30 min",
+            w: 32,
+            h: 156,
+            tags: ["quick", "crowd"],
+            blurb: "Write what you think everyone else will write. Stand out and you're stuck with the pink cow.",
+        },
+        {
+            name: "Radlands",
+            color: "#D6409F",
+            players: "2",
+            time: "20–40 min",
+            w: 28,
+            h: 140,
+            tags: ["quick"],
+            blurb: "Neon post-apocalyptic card duel. Defend three camps, wreck theirs first.",
+        },
+        {
+            name: "7 Wonders Duel",
+            color: "#C79A3B",
+            players: "2",
+            time: "30 min",
+            w: 34,
+            h: 152,
+            tags: ["quick"],
+            blurb: "Build a civilization out of a shared pyramid of cards. Every card you take uncovers one for them.",
+        },
     ];
 
     GAMES.sort(function (a, b) {
@@ -1390,6 +1471,10 @@
         monikers: "light",
         "parks-europe": "medium",
         "poetry-for-neanderthals-nsfw-edition": "light",
+        root: "heavy",
+        "herd-mentality": "light",
+        radlands: "medium",
+        "7-wonders-duel": "medium",
     };
     const MODE = {
         "eldritch-horror": "coop",
@@ -1452,6 +1537,13 @@
             "https://boardgamegeek.com/boardgame/458651/parks-europe",
         "poetry-for-neanderthals-nsfw-edition":
             "https://boardgamegeek.com/boardgame/363550/poetry-for-neanderthals-nsfw-edition",
+        root: "https://boardgamegeek.com/boardgame/237182/root",
+        "herd-mentality":
+            "https://boardgamegeek.com/boardgame/311322/herd-mentality",
+        radlands:
+            "https://boardgamegeek.com/boardgame/329082/radlands",
+        "7-wonders-duel":
+            "https://boardgamegeek.com/boardgame/173346/7-wonders-duel",
     };
 
     /* Longer descriptions shown in the expanded view, keyed by slug. */
@@ -1507,6 +1599,13 @@
             "A standalone follow-up to Parks that swaps the American trails for European ones. Over three seasons your hikers work their way along a changing trail, collecting resources to spend on visiting parks, with via ferrata climbs to tackle and a chalet to rest up in. Move too fast and you miss the good stops; dawdle and someone else takes them. Lovely to look at, easy to settle into.",
         "poetry-for-neanderthals-nsfw-edition":
             "Get your team to say the secret word or phrase using only words of one syllable. Use a longer one and the other team gets to whack you with a two-foot inflatable stick. This is the adults-only edition, so the answers are exactly as rude as you'd expect. Me say: good game, bad words, big stick. Keep it for the 17+ crowd.",
+        root: "Don't be fooled by the cute animals: this is a knife fight over who rules the forest. The Marquise de Cat builds an industrial empire, the Eyrie are bound to a growing list of decrees, the Woodland Alliance stirs up revolt, and the Vagabond wanders around playing everyone off each other. Each faction has its own rules and its own way to score, and the first to thirty points wins. Expect the first game to be mostly learning; it gets brilliant once everyone knows what the others are up to.",
+        "herd-mentality":
+            "Someone reads out a question, like the best way to cook an egg, and everyone secretly writes an answer. The trick is to think like the group: match the majority and you win cows, but be the only odd one out and you're landed with the pink cow, which stops you from winning until someone else takes it off you. First to eight cows wins. Takes a minute to explain and works with nearly any crowd, which makes it a great opener.",
+        radlands:
+            "A two-player card duel between rival gangs in a neon wasteland, fighting over the last of the water. You each have three camps to protect, and water pays for everything: people to stand guard, events that go off a few turns later, and abilities that hit back. Destroy all three of the other player's camps and you win. Both of you draw from the same deck, so it comes down to timing and nerve. Fast, mean, and the art is fantastic.",
+        "7-wonders-duel":
+            "The two-player take on 7 Wonders. Over three ages you take turns picking from a layout of overlapping cards, some face down, so every choice also decides what the other player gets to pick next. Build up resources, science, trade, and your own wonders. You can win on points, or end it early by marching your army to their capital or collecting six different science symbols, which means you can never quite ignore what they're up to. One of the best two-player games around.",
     };
 
     const TAG_LABEL = {
@@ -1561,21 +1660,15 @@
     let openSpine = null; // the spine whose box is currently off the shelf
     let flight = null;
 
-    /* Where a spine sits, ignoring the extra bounds its tilt adds. */
     function spineFrame(spine) {
         const r = spine.getBoundingClientRect();
-        const w = spine.offsetWidth;
-        const h = spine.offsetHeight;
         return {
-            left: r.left + (r.width - w) / 2 + "px",
-            top: r.top + (r.height - h) / 2 + "px",
-            width: w + "px",
-            height: h + "px",
+            left: r.left + "px",
+            top: r.top + "px",
+            width: r.width + "px",
+            height: r.height + "px",
             borderRadius: "3px",
             backgroundColor: spine.style.backgroundColor,
-            transform: spine.classList.contains("lean")
-                ? "rotate(7deg)"
-                : "none",
         };
     }
     function boxFrame(el) {
@@ -1587,7 +1680,6 @@
             height: r.height + "px",
             borderRadius: "16px",
             backgroundColor: "#2f2245",
-            transform: "none",
         };
     }
     function endFlight() {
@@ -1624,11 +1716,15 @@
         };
     }
 
-    /* The box lifts off the shelf, then grows into the expanded view. */
+    /* The box slides out towards you, then grows into the expanded view. */
     function takeOff(spine, start) {
-        const lifted = Object.assign({}, start, {
-            top: parseFloat(start.top) - 40 + "px",
-            transform: "none",
+        const x = parseFloat(start.width) * 0.09;
+        const y = parseFloat(start.height) * 0.09;
+        const out = Object.assign({}, start, {
+            left: parseFloat(start.left) - x + "px",
+            top: parseFloat(start.top) - y + "px",
+            width: parseFloat(start.width) + 2 * x + "px",
+            height: parseFloat(start.height) + 2 * y + "px",
             offset: 0.28,
             easing: "cubic-bezier(0.3, 0, 0.15, 1)",
         });
@@ -1636,7 +1732,7 @@
             spine,
             [
                 Object.assign({ easing: "ease-out" }, start),
-                lifted,
+                out,
                 boxFrame(modal),
             ],
             [
@@ -1845,21 +1941,65 @@
         }
     });
 
+    /* Share the games out over the cubes in alphabetical order, keeping the
+       fullest cube as low as possible. More cubes appear, a row at a time,
+       if the collection outgrows them. */
+    function thickness(g) {
+        return 12.5 + (g.w - 18) * 0.28; // % of a cube
+    }
+    function packCubes(limit) {
+        const cubes = [[]];
+        let used = 0;
+        GAMES.forEach(function (g) {
+            if (used + thickness(g) > limit) {
+                cubes.push([]);
+                used = 0;
+            }
+            used += thickness(g);
+            cubes[cubes.length - 1].push(g);
+        });
+        return cubes;
+    }
+    let cubeCount = 8;
+    while (packCubes(92).length > cubeCount) cubeCount += 4;
+    let limit = 30;
+    while (packCubes(limit).length > cubeCount) limit++;
+    const slots = new Map();
+    const packed = packCubes(limit);
+    for (let i = 0; i < cubeCount; i++) {
+        const cube = document.createElement("div");
+        cube.className = "cube";
+        boxes.appendChild(cube);
+        // Biggest box at the bottom, like any sensible stack.
+        (packed[i] || [])
+            .slice()
+            .sort(function (a, b) {
+                return a.h - b.h;
+            })
+            .forEach(function (g, at) {
+                const b = document.createElement("button");
+                b.className = "spine";
+                b.style.backgroundColor = g.color;
+                b.style.setProperty("--long", 62 + (g.h - 92) * 0.26);
+                b.style.setProperty("--thick", thickness(g));
+                b.style.setProperty("--nudge", [0, 1.6, -1.4][(at + i) % 3]);
+                b.setAttribute("aria-label", g.name);
+                b.title = g.name;
+                b.innerHTML = "<span>" + g.name + "</span>";
+                cube.appendChild(b);
+                slots.set(g, b);
+            });
+    }
+
     GAMES.forEach(function (g, i) {
         const id = "g" + i;
         const slug = slugify(g.name);
 
-        const b = document.createElement("button");
-        b.className = "spine" + (i === 3 ? " lean" : "");
-        b.style.cssText =
-            "width:" + g.w + "px;height:" + g.h + "px;background:" + g.color;
+        const b = slots.get(g);
         b.dataset.tags = g.tags.join(" ");
-        b.setAttribute("aria-label", g.name);
-        b.innerHTML = "<span>" + g.name + "</span>";
         b.addEventListener("click", function () {
             openModal(g, c, b);
         });
-        boxes.appendChild(b);
 
         const c = document.createElement("article");
         c.className = "card";
@@ -1933,7 +2073,6 @@
     const pick = document.getElementById("pick");
     const shelfNote = document.getElementById("shelf-note");
     const SHELF_NOTE = shelfNote.textContent;
-    const shelfScroll = document.querySelector(".shelf-scroll");
     let pickTimer = null;
     let lastPick = null;
 
@@ -1974,14 +2113,10 @@
             spines.forEach(function (sp) {
                 sp.classList.toggle("hot", sp === el);
             });
-            shelfScroll.scrollLeft =
-                el.getBoundingClientRect().left -
-                shelfScroll.getBoundingClientRect().left +
-                shelfScroll.scrollLeft -
-                shelfScroll.clientWidth / 2;
             if (left === 0) {
                 el.classList.remove("hot");
                 el.classList.add("picked");
+                el.scrollIntoView({ block: "nearest", behavior: "smooth" });
                 pickTimer = setTimeout(function () {
                     winner.click();
                 }, 550);
@@ -2023,13 +2158,6 @@
         pick.disabled = n === 0;
         shelfNote.textContent =
             n === 0 ? "The shelf is empty. Try fewer filters" : SHELF_NOTE;
-        // The shelf is wider than a phone; keep what's left of it in view.
-        if (wanted.length) {
-            shelfScroll.scrollTo({
-                left: (shelfScroll.scrollWidth - shelfScroll.clientWidth) / 2,
-                behavior: calm.matches ? "auto" : "smooth",
-            });
-        }
         count.textContent =
             wanted.length === 0
                 ? "Showing all " + GAMES.length + " games"
