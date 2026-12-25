@@ -1234,6 +1234,8 @@
             "https://cdn.shopify.com/s/files/1/0274/9631/files/pic6996584.jpg?v=1712896208&width=900",
         "kingdom-come-deliverance":
             "https://cdn.shopify.com/s/files/1/0274/9631/files/pic9666028.png?v=1783113275&width=900",
+        daybreak:
+            "https://cdn.shopify.com/s/files/1/0274/9631/products/pic7068528.png?v=1690410817&width=900",
     };
 
     /* Extra photos for the expanded view, keyed by slug. The cover above is
@@ -1523,6 +1525,13 @@
             "https://boardgamesorted.co.uk/images/reviews/kingdom-come-deliverance-board-1200.webp",
             "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-5.jpg",
             "https://www.meeplemountain.com/wp-content/uploads/2026/11/KCD-10.jpg",
+        ],
+        daybreak: [
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/daybreak-cmyk-10.jpg?v=1788647319",
+            "https://www.meeplemountain.com/wp-content/uploads/2024/03/LocalProjectExamples.jpg",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/daybreak-cmyk-13.jpg?v=1788647324",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/daybreak-cmyk-14.jpg?v=1788647326",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/daybreak-cmyk-12.jpg?v=1788647322",
         ],
     };
 
@@ -2004,6 +2013,16 @@
             tags: ["long", "solo"],
             blurb: "Start as a nobody in 1403 Bohemia. Become a knight, or a really good thief.",
         },
+        {
+            name: "Daybreak",
+            color: "#F0A04B",
+            players: "1–4",
+            time: "60–120 min",
+            w: 48,
+            h: 204,
+            tags: ["long", "solo"],
+            blurb: "Run a world power, cut the carbon, and fix the climate together before it's too late.",
+        },
     ];
 
     /* Wishlist ranking, most wanted first, as the slugs used in the lists
@@ -2171,6 +2190,14 @@
             "https://www.meeplemountain.com/wp-content/uploads/2024/03/Wavelength-1.jpg":
                 "fill",
             "https://www.meeplemountain.com/wp-content/uploads/2024/03/Wavelength-3.jpg":
+                "fill",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/daybreak-cmyk-10.jpg?v=1788647319":
+                "fill",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/daybreak-cmyk-13.jpg?v=1788647324":
+                "fill",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/daybreak-cmyk-14.jpg?v=1788647326":
+                "fill",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/daybreak-cmyk-12.jpg?v=1788647322":
                 "fill",
         },
     };
@@ -2366,6 +2393,14 @@
             [1.859, 1.0, -0.0],
         "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/GMESL-image1_2000.jpg?v=1706713370":
             [2.195, -0.0, 0.3],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/daybreak-cmyk-10.jpg?v=1788647319":
+            [1.79, 0.0, 0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/daybreak-cmyk-13.jpg?v=1788647324":
+            [1.79, 0.0, 0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/daybreak-cmyk-14.jpg?v=1788647326":
+            [1.79, 0.0, 0.0],
+        "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/daybreak-cmyk-12.jpg?v=1788647322":
+            [1.79, 0.0, 0.0],
     };
 
     [GAMES, WISHLIST].forEach(function (list) {
@@ -2424,6 +2459,7 @@
         "greenwood": "heavy",
         "endeavor-deep-sea": "medium",
         "kingdom-come-deliverance": "heavy",
+        daybreak: "medium",
     };
     const MODE = {
         "eldritch-horror": "coop",
@@ -2436,6 +2472,7 @@
         "poetry-for-neanderthals-nsfw-edition": "coop",
         "the-fellowship-of-the-ring-trick-taking-game": "coop",
         "sail": "coop",
+        daybreak: "coop",
     };
     GAMES.concat(WISHLIST).forEach(function (g) {
         const s = slugify(g.name);
@@ -2522,6 +2559,7 @@
             "https://boardgamegeek.com/boardgame/367966/endeavor-deep-sea",
         "kingdom-come-deliverance":
             "https://boardgamegeek.com/boardgame/473897/kingdom-come-deliverance-the-board-game",
+        daybreak: "https://boardgamegeek.com/boardgame/334986/daybreak",
     };
 
     /* Longer descriptions shown in the expanded view, keyed by slug. */
@@ -2612,6 +2650,8 @@
             "The board game version of the medieval video game, set in Bohemia in 1403. You start as a commoner with not much more than a simple dagger, then spend five in-game days training, making friends, fighting, or stealing everything that isn't nailed down. It mixes deckbuilding with a big open map, and nobody attacks anyone else: you each chase your own story and the most points wins. It's long, roughly 90 minutes per player, so save it for a whole day.",
         "fate-of-the-fellowship":
             "The big co-op journey through Middle-earth, built on the same bones as Pandemic. Each of you plays two characters, moving them around the map to protect Frodo, hold off the shadow's armies and stay clear of the Nazgûl. Destroying the Ring is always the job, but every game adds a few other objectives from a big stack, so no two trips go the same way. Heavier than Pandemic, and it gets tense.",
+        daybreak:
+            "A co-op game about stopping climate change, co-designed by the creator of Pandemic. Each of you runs a world power: the US, Europe, China, or the Majority World, which is everyone else. Every round you all play project cards to swap dirty energy for clean and cut emissions, then add up the carbon that's left and see how much hotter the planet gets. The hotter it is, the more crises turn up. Soak up at least as much carbon as you're putting out, survive one last set of crises, and everyone wins. If it gets too hot, or one player has too many communities in crisis, you all lose.",
     };
 
     /* What kind of game it is and its main mechanics, shown in the expanded
@@ -2996,6 +3036,15 @@
                 ["Trick-taking", "Play a card each, following suit if you can. The highest one wins the trick."],
                 ["Character goals", "Everyone has their own target, such as winning certain cards, and all must succeed."],
                 ["Story chapters", "Eighteen chapters add new characters and rules as you go."],
+            ],
+        },
+        daybreak: {
+            type: "Co-op engine building about climate change",
+            how: [
+                ["Co-op", "Everyone wins or loses together, so plan as a group."],
+                ["Card stacks", "Tuck cards behind your projects. The symbols on them make the front card stronger."],
+                ["Multi-use cards", "Play a card for its action, tuck it for its symbols, or discard it to power another project."],
+                ["Rising threat", "Leftover carbon heats the planet, which brings more crises each round."],
             ],
         },
     };
