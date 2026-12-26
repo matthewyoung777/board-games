@@ -1238,6 +1238,8 @@
             "https://cdn.shopify.com/s/files/1/0274/9631/products/pic7068528.png?v=1690410817&width=900",
         "the-two-towers-trick-taking-game":
             "covers/the-two-towers-trick-taking-game.webp",
+        "the-gang":
+            "covers/the-gang.webp",
     };
 
     /* Extra photos for the expanded view, keyed by slug. The cover above is
@@ -1541,6 +1543,12 @@
             "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/ODLO05EN-image4_2000.jpg?v=1768575922",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/507132.jpg?v=1797935651",
             "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/507130.jpg?v=1797935651",
+        ],
+        "the-gang": [
+            "https://www.meeplemountain.com/wp-content/uploads/2024/11/The-Gang-1.jpg",
+            "https://cdn.shopify.com/s/files/1/0585/9095/3628/files/the-gang-thames-kosmos-3.jpg?v=1788638661",
+            "https://www.meeplemountain.com/wp-content/uploads/2024/11/The-Gang-2.jpg",
+            "https://www.meeplemountain.com/wp-content/uploads/2024/11/The-Gang-3.jpg",
         ],
     };
 
@@ -2042,6 +2050,16 @@
             tags: ["long", "solo"],
             blurb: "Run a world power, cut the carbon, and fix the climate together before it's too late.",
         },
+        {
+            name: "The Gang",
+            color: "#E3B94F",
+            players: "3–6",
+            time: "20 min",
+            w: 32,
+            h: 178,
+            tags: ["quick", "crowd"],
+            blurb: "Poker, but you're all robbing the bank together and nobody's allowed to talk.",
+        },
     ];
 
     /* Wishlist ranking, most wanted first, as the slugs used in the lists
@@ -2480,6 +2498,7 @@
         "kingdom-come-deliverance": "heavy",
         daybreak: "medium",
         "the-two-towers-trick-taking-game": "light",
+        "the-gang": "light",
     };
     const MODE = {
         "eldritch-horror": "coop",
@@ -2494,6 +2513,7 @@
         "sail": "coop",
         daybreak: "coop",
         "the-two-towers-trick-taking-game": "coop",
+        "the-gang": "coop",
     };
     GAMES.concat(WISHLIST).forEach(function (g) {
         const s = slugify(g.name);
@@ -2583,6 +2603,8 @@
         daybreak: "https://boardgamegeek.com/boardgame/334986/daybreak",
         "the-two-towers-trick-taking-game":
             "https://boardgamegeek.com/boardgame/448271/the-two-towers-trick-taking-game",
+        "the-gang":
+            "https://boardgamegeek.com/boardgame/411567/the-gang",
     };
 
     /* Longer descriptions shown in the expanded view, keyed by slug. */
@@ -2677,6 +2699,8 @@
             "A co-op game about stopping climate change, co-designed by the creator of Pandemic. Each of you runs a world power: the US, Europe, China, or the Majority World, which is everyone else. Every round you all play project cards to swap dirty energy for clean and cut emissions, then add up the carbon that's left and see how much hotter the planet gets. The hotter it is, the more crises turn up. Soak up at least as much carbon as you're putting out, survive one last set of crises, and everyone wins. If it gets too hot, or one player has too many communities in crisis, you all lose.",
         "the-two-towers-trick-taking-game":
             "The follow-up to The Fellowship of the Ring: Trick-Taking Game, picking the story up at chapter 19 and running to chapter 36. Merry and Pippin have been captured by Orcs, Frodo and Sam are heading for Mordor, and Aragorn's group is off through Fangorn and Rohan. It works the same way: everyone plays a character with their own goal, and you all need to manage yours to finish the chapter. It stands on its own, but it's best played after the first one.",
+        "the-gang":
+            "Co-op Texas Hold'em, dressed up as a string of bank heists. As the shared cards come out, everyone takes a chip to show how strong they think their hand is compared with the rest of the group. You can't talk about your cards, so the chips do all the talking. At the end you reveal your hands: if you ranked them correctly, you crack a vault, and if not, you trip an alarm. Three vaults and you win, three alarms and you're caught. You'll want to know your poker hands, but there's no bluffing.",
     };
 
     /* What kind of game it is and its main mechanics, shown in the expanded
@@ -3078,6 +3102,15 @@
                 ["Trick-taking", "Play a card each, following suit if you can. The One Ring is the only trump."],
                 ["Character goals", "Everyone has their own target, like Frodo winning an exact number of ring cards."],
                 ["Story chapters", "Eighteen new chapters, each bringing in new characters, items or challenges."],
+            ],
+        },
+        "the-gang": {
+            type: "Co-op poker card game",
+            how: [
+                ["Co-op", "You all win or lose together, so there's no betting against each other."],
+                ["Texas Hold'em", "Make the best poker hand from your own cards and the shared ones on the table."],
+                ["Silent bidding", "Each round, take a chip with more or fewer stars to show how good your hand is."],
+                ["Hand ranking", "Everyone has to be in the right order, weakest to strongest, to crack the vault."],
             ],
         },
     };
